@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BORNE v1 — paiement</title>
+  <style>
+    :root { --blue: #0b57c2; --ink: #1b1f24; --muted: #5c6770; --line: #d5dde6; --bg: #f5f7fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--bg); font-size: 15px; }
+    a { color: var(--blue); }
+    header.site { background: white; border-bottom: 1px solid var(--line); padding: 12px 20px; display: flex; justify-content: space-between; }
+    header.site strong { color: var(--blue); }
+    main { width: min(720px, calc(100% - 24px)); margin: 20px auto 48px; }
+    .panel { background: white; border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-top: 12px; }
+    h1 { margin: 8px 0; }
+    label { display: block; margin: 10px 0; color: var(--muted); font-size: 13px; }
+    input[type="text"], input[type="email"], input[type="tel"] { width: 100%; font: inherit; color: var(--ink); padding: 8px; border: 1px solid var(--line); border-radius: 4px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+    .total { font-size: 22px; color: var(--blue); }
+    button { font: inherit; background: var(--blue); color: white; border: 0; border-radius: 4px; padding: 10px 14px; cursor: pointer; }
+    .steps { font-size: 13px; color: var(--muted); }
+    .steps b { color: var(--ink); }
+    .note { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <strong>BORNE · v1</strong>
+    <nav><a href="v1.html">Liste</a> · <a id="back" href="v1-fiche.html">Fiche</a></nav>
+  </header>
+  <main id="page"></main>
+  <script src="data.js"></script>
+  <script>
+    var id = new URLSearchParams(location.search).get("id");
+    var stay = BORNE.byId(id);
+    var page = document.getElementById("page");
+    document.getElementById("back").href = "v1-fiche.html?id=" + encodeURIComponent(id || "");
+    if (!stay) {
+      page.innerHTML = '<p>Offre introuvable. <a href="v1.html">Retour à la liste</a></p>';
+    } else {
+      var night = Math.round(stay.stay / 4);
+      var sheet = stay.sheet;
+      var mode = stay.mode === "train" ? "Train" : "Vol";
+      page.innerHTML = ''
+        + '<p class="steps">Liste · Fiche · <b>Paiement</b></p>'
+        + '<h1>Payer ' + stay.lodging + '</h1>'
+        + '<article class="panel"><p><strong>' + sheet.room + '</strong><br>' + sheet.address + '</p>'
+        + '<p>12–16 avril 2027 · 4 nuits · 2 adultes · arrivée ' + sheet.checkin.toLowerCase() + ' · départ ' + sheet.checkout.toLowerCase() + '</p>'
+        + '<p>' + mode + ' ' + stay.carrier + ' · ' + stay.from + ' → ' + stay.to + '<br>' + stay.when + '</p>'
+        + '<p>' + stay.bag + '. ' + stay.cancel + '.</p>'
+        + '<p class="note">Sur la liste, cette offre était affichée ' + night + ' € / nuit et « ' + mode.toLowerCase() + ' dès ' + stay.transportPrice + ' € ». Le total apparaît ici.</p></article>'
+        + '<form class="panel" id="pay">'
+        + '<label>Prénom <input id="given" required autocomplete="given-name"></label>'
+        + '<label>Nom <input id="family" required autocomplete="family-name"></label>'
+        + '<label>Courriel <input id="email" type="email" required></label>'
+        + '<label><input type="checkbox" id="breakfast" checked> Petit-déjeuner, 18 € par personne et par nuit</label>'
+        + '<div id="bill"></div>'
+        + '<p><button type="submit">Confirmer la demande</button></p>'
+        + '</form>';
+      var box = document.getElementById("breakfast");
+      var bill = document.getElementById("bill");
+      function lines() {
+        var breakfast = box.checked ? 18 * 2 * 4 : 0;
+        var fee = 29;
+        var total = stay.stay + stay.transportPrice + stay.transfer + breakfast + fee;
+        bill.innerHTML = ''
+          + '<p class="row"><span>Hôtel, 4 nuits' + (night * 4 === stay.stay ? ' (' + night + ' € × 4)' : ' (la liste affichait ' + night + ' € / nuit)') + '</span><strong>' + stay.stay + ' €</strong></p>'
+          + '<p class="row"><span>' + (stay.mode === "train" ? "Train" : "Vol") + '</span><strong>' + stay.transportPrice + ' €</strong></p>'
+          + '<p class="row"><span>Trajet terminal, non montré dans la liste</span><strong>' + stay.transfer + ' €</strong></p>'
+          + (breakfast ? '<p class="row"><span>Petit-déjeuner, case déjà cochée</span><strong>' + breakfast + ' €</strong></p>' : '')
+          + '<p class="row"><span>Frais de dossier</span><strong>' + fee + ' €</strong></p>'
+          + '<p class="row total"><span>À payer</span><strong>' + total + ' €</strong></p>'
+          + '<p class="note">Distance indiquée : ' + stay.km.toFixed(1).replace('.', ',') + ' km du centre. Le temps de transport n’entre pas dans cette réservation.</p>';
+        return total;
+      }
+      box.addEventListener("change", lines);
+      lines();
+      document.getElementById("pay").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var given = document.getElementById("given").value.trim();
+        var family = document.getElementById("family").value.trim();
+        var email = document.getElementById("email").value.trim();
+        if (!given || !family || email.indexOf("@") < 0) return;
+        var total = lines();
+        page.innerHTML = '<p class="steps">Liste · Fiche · <b>Confirmation</b></p>'
+          + '<article class="panel"><h1>Demande enregistrée</h1>'
+          + '<p>Maquette v1. Aucun paiement n’a été envoyé.</p>'
+          + '<p>' + given + ' ' + family + ' · ' + email + '</p>'
+          + '<p>' + stay.lodging + ' · ' + stay.area + ' · ' + stay.km.toFixed(1).replace('.', ',') + ' km du centre-ville</p>'
+          + '<p class="price total">Total annoncé à cette étape : ' + total + ' €</p>'
+          + '<p><a href="v1.html">Retour à la liste</a></p></article>';
+      });
+    }
+  </script>
+</body>
+</html>

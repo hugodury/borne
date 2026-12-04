@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BORNE — oral, 10 minutes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper: #f3efe6; --ink: #1c1914; --muted: #5c564c; --green: #143f38; --white: #fbfaf6; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font-family: Outfit, "Segoe UI", sans-serif; }
+    .slide { display: none; min-height: 100%; padding: 28px 36px 108px; }
+    .slide.on { display: flex; flex-direction: column; }
+    .kicker { letter-spacing: 0.12em; text-transform: uppercase; font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+    h1 { font-family: Fraunces, Georgia, serif; font-weight: 520; letter-spacing: -0.03em; line-height: 1.05; font-size: clamp(36px, 5vw, 64px); margin: 0 0 16px; max-width: 18ch; }
+    h2 { font-family: Fraunces, Georgia, serif; font-weight: 520; font-size: clamp(28px, 3vw, 40px); margin: 18px 0 8px; }
+    p, li { font-size: 21px; line-height: 1.35; }
+    ul { margin: 8px 0; padding-left: 1.1em; }
+    li { margin: 6px 0; }
+    .quote { font-family: Fraunces, Georgia, serif; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.2; max-width: 22ch; margin-top: 12px; }
+    table { border-collapse: collapse; width: min(100%, 980px); font-size: 16px; background: var(--white); }
+    th, td { border-bottom: 1px solid rgba(28,25,20,.15); text-align: left; padding: 8px 10px; vertical-align: top; }
+    th { font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .three article { background: var(--white); border: 3px solid var(--green); padding: 14px; }
+    .three h2 { font-size: 26px; margin: 0 0 8px; }
+    .three p { font-size: 17px; margin: 0; }
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 20px; background: var(--paper); border-top: 1px solid rgba(28,25,20,.15); }
+    .bar button { font: inherit; background: var(--green); color: var(--paper); border: 0; padding: 8px 14px; cursor: pointer; }
+    .notes { display: none; margin-top: auto; background: #efe6c9; padding: 12px 14px; max-width: 90ch; }
+    body.notes-on .notes { display: block; }
+    .notes strong { font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .notes p { font-size: 16px; margin: 4px 0 0; }
+    a { color: var(--green); }
+    @media (max-width: 800px) {
+      .slide { padding: 20px 16px 120px; }
+      p, li { font-size: 18px; }
+      .three { grid-template-columns: 1fr; }
+      table { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="slide on">
+    <p class="kicker">Design management · vacances</p>
+    <h1>BORNE</h1>
+    <p class="quote">Réserver l’hôtel et le transport qui tiennent dans les limites qu’on a posées.</p>
+    <p>Budget maximum. Moins de 30 minutes de transport jusqu’au point qui compte. Et le reste, seulement si la personne le décide.</p>
+    <div class="notes"><strong>0:00 · 40 s</strong><p>Se présenter, nommer le sujet. BORNE n’est pas un énième comparateur : l’objet du design est le cadre, pas le catalogue. Annoncer la démo en fin de passage, maquette ouverte sur Barcelone, 2 adultes, 4 nuits.</p></div>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">1 · Besoin</p>
+    <h1>Le symptôme n’est pas le besoin.</h1>
+    <ul>
+      <li>Symptôme : trop d’onglets, une heure pour décider, la peur de se faire avoir.</li>
+      <li>Besoin : un séjour dont on sait, avant de rêver, qu’il tient.</li>
+      <li>Ce qui ne se négocie pas : le total, le temps réel une fois sur place, parfois le carbone ou l’escalier.</li>
+    </ul>
+    <div class="notes"><strong>0:40</strong><p>Insister sur la séparation du document de méthode. « Il y a trop d’offres » est un symptôme. Le besoin est une décision tenable. Exemple : 900 euros tout compris, et un hôtel à moins de 30 minutes du point qui compte pour cette personne, pas « du centre » en général.</p></div>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">2 · État de l’art</p>
+    <h1>Les filtres existent. Ils ne portent pas sur le séjour.</h1>
+    <table>
+      <thead><tr><th></th><th>Unité</th><th>Proximité</th><th>Quand rien ne passe</th></tr></thead>
+      <tbody>
+        <tr><td>Booking</td><td>La nuit</td><td>Kilomètres ou monument</td><td>On desserre seul</td></tr>
+        <tr><td>Google Flights</td><td>Le vol, et son CO₂</td><td>Pas l’hôtel</td><td>Autre recherche</td></tr>
+        <tr><td>Kayak</td><td>Vol ou hôtel</td><td>Quartier, distance</td><td>On desserre seul</td></tr>
+        <tr><td>BORNE</td><td>Transport + hôtel</td><td>Minutes, point choisi</td><td>Le plus petit écart</td></tr>
+      </tbody>
+    </table>
+    <div class="notes"><strong>1:40</strong><p>Ne pas dire que les filtres n’existent pas : c’est faux, et le jury le sait. Booking a la distance et l’accessibilité. Google affiche les émissions du vol. Le trou : personne ne tient ensemble le total, les minutes de transport public, et le point que la personne désigne. Sources dans le dossier.</p></div>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">3 · Personnes</p>
+    <h1>Deux hypothèses, pas deux entretiens.</h1>
+    <div class="three">
+      <article>
+        <h2>Léa</h2>
+        <p>Budget ferme. Elle veut « près », et elle vérifie le métro après, sur un autre site. Le prix par nuit lui cache le total.</p>
+      </article>
+      <article>
+        <h2>Karim</h2>
+        <p>Il voyage avec un parent. L’escalier est une borne, pas un filtre parmi d’autres. Le point qui compte est une adresse, pas la place principale.</p>
+      </article>
+      <article>
+        <h2>À faire</h2>
+        <p>Le guide d’entretien est dans le dossier. Nous n’inventons pas de verbatims. Les scénarios, eux, ont été joués sur les maquettes.</p>
+      </article>
+    </div>
+    <div class="notes"><strong>2:50</strong><p>Dire clairement que Léa et Karim sont des personas de travail, construits à partir d’irritants documentés. Si on prétend les avoir interviewés, la question d’après nous démonte. Le terrain reste à faire : six questions sont prêtes.</p></div>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">4 · Cadre</p>
+    <h1>Social, environnement, droit : dans le cadre.</h1>
+    <ul>
+      <li>Le temps se mesure en transport public, pas en taxi.</li>
+      <li>Le carbone est une borne choisie, pas une feuille sur une offre chère.</li>
+      <li>L’accessibilité ne se propose pas comme « petit écart ».</li>
+      <li>Phase 1 : comparateur. Le forfait, seulement avec la responsabilité qui va avec.</li>
+    </ul>
+    <div class="notes"><strong>3:40</strong><p>Ce n’est pas un slide RSE collé à la fin. Chaque point est un comportement de la maquette. Citer la directive voyages à forfait si on a le temps : vendre vol + hôtel comme un seul contrat rend organisateur. D’où le paiement séparé, prix déjà complet, pas d’option précochée.</p></div>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">5 · Proposition</p>
+    <h1>En une phrase.</h1>
+    <p class="quote">On pose les bornes. On ne voit que les séjours qui les tiennent toutes. Sinon, le plus petit écart, une borne à la fois.</p>
+    <div class="notes"><strong>4:40</strong><p>La laisser à l’écran et la dire lentement. C’est la phrase d’innovation. Préciser : la borne est incluse, 900 euros et 30 minutes comptent encore. Spécifique : Barcelone, pas « une destination ». Explicite : la méthode de calcul est sur la maquette.</p></div>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">6 · Trois offres</p>
+    <h1>Trois façons de répondre au cadre.</h1>
+    <div class="three">
+      <article>
+        <h2>Optimale</h2>
+        <p>Tout est tenu. On trie par prix, par temps ou par marge. Jamais par commission.</p>
+      </article>
+      <article>
+        <h2>Alternative</h2>
+        <p>Rien ne tient. On propose de bouger une seule borne, du plus petit mouvement au plus grand.</p>
+      </article>
+      <article>
+        <h2>Rêvée</h2>
+        <p>Si l’argent n’existait pas, l’hôtel à 8 minutes. Il reste hors cadre tant que le budget ou l’escalier ne tient pas.</p>
+      </article>
+    </div>
+    <div class="notes"><strong>5:20</strong><p>Relier au cours : l’offre rêvée n’est pas un leurre pour faire monter le panier. L’Hostal del Call est à 8 minutes et 832 euros, avec un escalier. On le montre dans « hors cadre », on ne le fait pas réservable tant qu’il casse une borne.</p></div>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">7 · Test</p>
+    <h1>Deux kilomètres, et on se trompe de séjour.</h1>
+    <ul>
+      <li>La v1 trie « Recommandé ». Marina 34 est en tête, mise en avant, « plus que 2 chambres ».</li>
+      <li>Filtre « près : 2 km » : Sant Antoni reste. Il est à 1,5 km, et à 31 minutes.</li>
+      <li>Hotel Sants disparaît. Il est à 3,2 km, à 14 minutes, et à 728 euros tout compris.</li>
+      <li>S’il ne reste rien : « Aucun résultat. Modifiez vos filtres. »</li>
+    </ul>
+    <div class="notes"><strong>6:20</strong><p>C’est le cœur du test, joué sur la maquette. Le geste qui semblait répondre au sujet — être près du centre — écarte le séjour qui respecte les 30 minutes et garde celui qui les rate d’une minute. Le total n’est jamais affiché : 173 euros la nuit plus « vol dès 230 euros ».</p></div>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">8 · Maquette v2</p>
+    <h1>Le cadre est une phrase. La liste est ce qui la tient.</h1>
+    <ul>
+      <li>À 900 euros et 30 minutes de Plaça de Catalunya : six séjours, dont une escale moins chère. « Trajet direct » la retire.</li>
+      <li>À 700 euros : aucun. Le plus petit écart est 728 euros, pas « changez vos filtres ».</li>
+      <li>La plage à la place de la place : Poblenou entre, Gràcia sort.</li>
+      <li>Plafond 200 kg : il ne reste que le train. Les vols sont hors cadre, et on dit pourquoi.</li>
+    </ul>
+    <div class="notes"><strong>7:20</strong><p>Si le jury le demande, basculer ici sur la maquette et sacrifier une partie du slide modèle. Montrer dans l’ordre : le cas 900 / 30, le budget serré et le bouton « appliquer », le scénario plage, le plafond carbone. Dire que les minutes sont un scénario, pas une API : la maquette l’écrit.</p></div>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">9 · Modèle</p>
+    <h1>On n’est pas payé pour trahir le tri.</h1>
+    <ul>
+      <li>B2C : comparateur. Hypothèse de travail, environ 35 euros nets par séjour abouti.</li>
+      <li>B2B : la politique d’un comité d’entreprise est déjà un jeu de bornes. Même moteur.</li>
+      <li>Pas d’enchère sur la place. Pas de revente du profil de contraintes.</li>
+      <li>Le forfait viendrait après, avec garantie et responsabilité d’organisateur.</li>
+    </ul>
+    <div class="notes"><strong>8:30</strong><p>Le 35 euros est une hypothèse, pas un business plan audité. Le point durable : le revenu n’augmente pas si on pousse un hôtel hors cadre ou un vol plus carboné. Le risque principal est l’affiliation, et le coût des recherches sans réservation.</p></div>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">10 · Limites</p>
+    <h1>Ce qui est tenu. Ce qui ne l’est pas.</h1>
+    <ul>
+      <li>Tenu : deux maquettes, les scénarios joués, la méthode de calcul, le cadre juridique.</li>
+      <li>Pas tenu : entretiens, prix réels, temps de transport calculé sur le réseau du jour.</li>
+      <li>Sans ces données-là, BORNE mentirait. Avec, le cadre ne change pas.</li>
+    </ul>
+    <div class="notes"><strong>9:10</strong><p>Finir sur cette phrase. Ouvrir les questions, ou la maquette si elle n’a pas encore été montrée. Lien : maquette/v2.html. Ne pas inventer un chiffre d’utilisateurs.</p></div>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">11 · Démo</p>
+    <h1>Quatre gestes, pas une visite.</h1>
+    <ol>
+      <li>900 euros, 30 minutes, Plaça de Catalunya. Lire le total et la marge.</li>
+      <li>Budget serré. Appliquer 728 euros.</li>
+      <li>Le point qui compte : la plage.</li>
+      <li>Plafond carbone. Il reste le train, à 75 kg, dans les 900 euros.</li>
+    </ol>
+    <p><a href="maquette/v2.html">Ouvrir la maquette v2</a></p>
+    <div class="notes"><strong>Si on déroule</strong><p>Ne pas cliquer partout. Les quatre scénarios sont des boutons en haut de la maquette. Ouvrir un séjour, puis « Tenir ce séjour » : le reçu redit les bornes et dit que rien n’est payé.</p></div>
+  </section>
+
+  <div class="bar">
+    <button type="button" id="prev">Précédent</button>
+    <span id="count"></span>
+    <button type="button" id="next">Suivant</button>
+  </div>
+  <script>
+    var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+    var index = 0;
+    function show(i) {
+      index = (i + slides.length) % slides.length;
+      slides.forEach(function (slide, n) { slide.classList.toggle("on", n === index); });
+      document.getElementById("count").textContent = (index + 1) + " / " + slides.length + "  ·  N : notes";
+    }
+    document.getElementById("prev").onclick = function () { show(index - 1); };
+    document.getElementById("next").onclick = function () { show(index + 1); };
+    window.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") { event.preventDefault(); show(index + 1); }
+      if (event.key === "ArrowLeft" || event.key === "PageUp") { event.preventDefault(); show(index - 1); }
+      if (event.key === "Home") show(0);
+      if (event.key === "End") show(slides.length - 1);
+      if (event.key === "n" || event.key === "N") document.body.classList.toggle("notes-on");
+    });
+    show(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BORNE v1 — fiche</title>
+  <style>
+    :root { --blue: #0b57c2; --ink: #1b1f24; --muted: #5c6770; --line: #d5dde6; --bg: #f5f7fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--bg); font-size: 15px; }
+    a { color: var(--blue); }
+    header.site { background: white; border-bottom: 1px solid var(--line); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+    header.site strong { color: var(--blue); }
+    main { width: min(860px, calc(100% - 24px)); margin: 20px auto 48px; }
+    .hero { height: 180px; border-radius: 10px; background: linear-gradient(160deg, #9ec1ee, #245ea8); }
+    .panel { background: white; border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-top: 12px; }
+    h2 { font-size: 16px; margin: 16px 0 6px; }
+    ul { margin: 6px 0 0; padding-left: 18px; }
+    .grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 12px; align-items: start; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    .meta { color: var(--muted); }
+    .price { font-size: 28px; color: var(--blue); margin: 8px 0; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+    button, .go { font: inherit; background: var(--blue); color: white; border: 0; border-radius: 4px; padding: 10px 14px; text-decoration: none; display: inline-block; }
+    .hot { color: #b3261e; }
+    .steps { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+    .steps b { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <strong>BORNE · v1</strong>
+    <nav><a href="v1.html">Liste</a> · <a href="v2.html">Maquette v2</a></nav>
+  </header>
+  <main id="page"><p>Chargement.</p></main>
+  <script src="data.js"></script>
+  <script>
+    var stay = BORNE.byId(new URLSearchParams(location.search).get("id"));
+    var page = document.getElementById("page");
+    if (!stay) {
+      page.innerHTML = '<p>Offre introuvable. <a href="v1.html">Retour à la liste</a></p>';
+    } else {
+      var night = Math.round(stay.stay / 4);
+      var mode = stay.mode === "train" ? "Train" : "Vol";
+      var sheet = stay.sheet;
+      var stars = new Array(sheet.stars + 1).join("★") + new Array(5 - sheet.stars + 1).join("☆");
+      var html = '<p class="steps">Liste · <b>Fiche</b> · Paiement</p>';
+      html += '<div class="hero"></div>';
+      html += '<div class="grid"><article class="panel">';
+      html += '<h1>' + stay.lodging + '</h1>';
+      html += '<p>' + stars + ' · ' + sheet.score + ' / 10 · ' + sheet.reviews + ' avis</p>';
+      html += '<p class="meta">' + stay.kind + ' · ' + sheet.address + '</p>';
+      html += '<p class="meta">' + stay.km.toFixed(1).replace('.', ',') + ' km du centre-ville, à vol d’oiseau. Quartier : ' + stay.area + '. Pression touristique ' + stay.pressure + '.</p>';
+      if (stay.boosted) html += '<p class="hot">Plus que 2 chambres à ce prix · offre mise en avant</p>';
+      html += '<h2>Le séjour</h2>';
+      html += '<p class="row"><span>Dates</span><strong>12–16 avril 2027 · 4 nuits</strong></p>';
+      html += '<p class="row"><span>Voyageurs</span><strong>2 adultes</strong></p>';
+      html += '<p class="row"><span>Chambre</span><strong>' + sheet.room + '</strong></p>';
+      html += '<p class="row"><span>Arrivée à l’hôtel</span><strong>' + sheet.checkin + '</strong></p>';
+      html += '<p class="row"><span>Départ de l’hôtel</span><strong>' + sheet.checkout + '</strong></p>';
+      html += '<h2>Dans la chambre</h2><ul>' + sheet.amenities.map(function (item) { return "<li>" + item + "</li>"; }).join("") + "</ul>";
+      if (!stay.access) html += '<p>' + (stay.accessNote || "Accessibilité non précisée.") + '</p>';
+      else html += '<p>Chambre accessible, sans escalier à l’entrée.</p>';
+      html += '<h2>' + mode + '</h2>';
+      html += '<p class="row"><span>Compagnie</span><strong>' + stay.carrier + (stay.stops ? " · " + stay.stops + " escale" : " · direct") + '</strong></p>';
+      html += '<p class="row"><span>Trajet</span><strong>' + stay.from + " → " + stay.to + '</strong></p>';
+      html += '<p class="row"><span>Horaires</span><strong>' + stay.when + '</strong></p>';
+      html += '<p class="row"><span>Bagage</span><strong>' + stay.bag + '</strong></p>';
+      html += '<p class="row"><span>Empreinte</span><strong>' + BORNE.co2(stay) + ' kg CO₂e · transport ' + BORNE.co2Parts(stay).transport + ' kg, hébergement ' + BORNE.co2Parts(stay).lodging + ' kg</strong></p>';
+      html += '<h2>Conditions affichées sur la fiche</h2>';
+      html += '<p>' + stay.cancel + '.</p>';
+      html += '<p>Le petit-déjeuner n’est pas inclus dans le prix de la nuit. Le trajet entre le terminal et l’hôtel n’est pas dans ce prix non plus.</p>';
+      html += '</article><aside class="panel">';
+      html += '<p class="price">' + night + ' € <span style="font-size:16px;color:#5c6770">/ nuit</span></p>';
+      html += '<p>Taxes de la nuit d’hôtel incluses dans ce prix.</p>';
+      html += '<p>' + mode + ' dès <strong>' + stay.transportPrice + ' €</strong> pour 2 personnes.</p>';
+      html += '<p class="meta">4 × ' + night + ' € = ' + (night * 4) + ' € d’hôtel si l’on multiplie le prix affiché. Le montant hébergement du scénario est ' + stay.stay + ' €.</p>';
+      html += '<p><a class="go" href="v1-resa.html?id=' + encodeURIComponent(stay.id) + '">Réserver</a></p>';
+      html += '<p><a href="v1.html">Retour à la liste</a></p>';
+      html += '</aside></div>';
+      page.innerHTML = html;
+      document.title = 'BORNE v1 — ' + stay.lodging;
+    }
+  </script>
+</body>
+</html>

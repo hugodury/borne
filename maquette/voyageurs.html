@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BORNE — les voyageurs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper: #f3efe6; --ink: #1c1914; --muted: #5c564c; --green: #143f38; --white: #fbfaf6; --out: #6e2e26; --out-bg: #f6e7e2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Outfit, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.45; }
+    a { color: var(--green); }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+    .top { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 18px 28px; border-bottom: 1px solid rgba(28,25,20,.15); }
+    .logo { font-family: Fraunces, Georgia, serif; font-weight: 640; letter-spacing: .08em; text-decoration: none; color: var(--ink); }
+    .top nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    .here { font-weight: 600; }
+    main { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0 72px; }
+    h1 { font-family: Fraunces, Georgia, serif; font-weight: 520; font-size: clamp(36px, 6vw, 52px); line-height: 1.05; margin: 0 0 8px; }
+    h2 { font-family: Fraunces, Georgia, serif; font-weight: 520; font-size: 26px; margin: 22px 0 8px; }
+    .panel { background: var(--white); border: 3px solid var(--green); padding: 16px; }
+    fieldset { border: 0; padding: 0; margin: 0 0 12px; }
+    legend { font-family: Fraunces, Georgia, serif; font-size: 18px; margin-bottom: 6px; }
+    .person { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+    input[type="text"], input[type="email"], input[type="tel"] { font: inherit; color: inherit; border: none; border-bottom: 2px solid var(--ink); background: transparent; padding: 8px 2px; }
+    .check { display: flex; gap: 10px; align-items: flex-start; color: var(--ink); margin: 12px 0; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(28,25,20,.12); }
+    .warn { background: var(--out-bg); color: var(--out); padding: 10px 12px; }
+    button, .go { font: inherit; background: var(--green); color: var(--paper); border: 0; padding: 12px 16px; text-decoration: none; cursor: pointer; }
+    .second { background: transparent; color: var(--ink); border: 1px solid rgba(28,25,20,.35); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    @media (max-width: 640px) { .person { grid-template-columns: 1fr; } .top { flex-direction: column; align-items: flex-start; padding: 14px; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../index.html">BORNE</a>
+    <nav>
+      <a href="v2.html">Le cadre</a>
+      <a href="#" id="back-stay">Le séjour</a>
+      <span class="here">Voyageurs</span>
+    </nav>
+  </header>
+  <main id="page"></main>
+  <script src="data.js"></script>
+  <script>
+    var params = new URLSearchParams(location.search);
+    var id = params.get("id");
+    var state = BORNE.loadState() || BORNE.defaultState();
+    var stay = BORNE.byId(id);
+    var page = document.getElementById("page");
+    document.getElementById("back-stay").href = "sejour.html?id=" + encodeURIComponent(id || "");
+
+    function euro(n) { return n + "\u00a0€"; }
+
+    if (!stay || BORNE.fails(stay, state).length) {
+      page.innerHTML = '<h1>Ce séjour n’est pas tenable.</h1><p>Le formulaire ne s’ouvre pas pour une offre hors cadre.</p><p><a href="v2.html">Revenir au cadre</a></p>';
+    } else {
+      var base = BORNE.quote(stay, state);
+      var html = '<p class="kicker">Cadre · séjour · voyageurs · reçu</p><h1>Qui part.</h1>';
+      html += "<p>" + stay.lodging + " · " + euro(base.total) + " dans le cadre, avant toute option de dernière page.</p>";
+      html += '<form id="who">';
+      html += "<h2>Voyageurs</h2>";
+      var i;
+      for (i = 0; i < base.adults; i += 1) {
+        html += '<fieldset class="person"><legend>Adulte ' + (i + 1) + '</legend>';
+        html += '<label>Prénom <input required name="given" data-kind="adulte" autocomplete="given-name"></label>';
+        html += '<label>Nom <input required name="family" autocomplete="family-name"></label></fieldset>';
+      }
+      for (i = 0; i < base.children; i += 1) {
+        html += '<fieldset class="person"><legend>Enfant ' + (i + 1) + '</legend>';
+        html += '<label>Prénom <input required name="given" data-kind="enfant" autocomplete="given-name"></label>';
+        html += '<label>Nom <input required name="family" autocomplete="family-name"></label></fieldset>';
+      }
+      html += "<h2>Contact</h2>";
+      html += '<div class="person">';
+      html += '<label>Courriel <input id="email" type="email" required autocomplete="email"></label>';
+      html += '<label>Téléphone <input id="phone" type="tel" required autocomplete="tel" inputmode="tel"></label>';
+      html += "</div>";
+      html += "<h2>Assurance, à part</h2>";
+      html += '<label class="check"><input type="checkbox" id="insurance"> Ajouter une assurance annulation, 18 € par personne. Elle n’est pas cochée. Si elle fait sortir le total du budget, le séjour ne se tient plus.</label>';
+      html += '<section class="panel" id="live"></section>';
+      html += '<p id="alert" class="warn" hidden></p>';
+      html += '<div class="actions"><button type="submit" id="go">Tenir ce séjour</button>';
+      html += '<a class="go second" href="sejour.html?id=' + encodeURIComponent(stay.id) + '">Revenir au séjour</a></div>';
+      html += "</form>";
+      page.innerHTML = html;
+
+      var box = document.getElementById("insurance");
+      var live = document.getElementById("live");
+      var alertBox = document.getElementById("alert");
+      var button = document.getElementById("go");
+
+      function paint() {
+        var next = Object.assign({}, state, { insurance: box.checked });
+        var q = BORNE.quote(stay, next);
+        var broken = BORNE.fails(stay, next);
+        live.innerHTML = '<p class="row"><span>Transport</span><strong>' + euro(q.transport) + "</strong></p>"
+          + '<p class="row"><span>Hôtel</span><strong>' + euro(q.lodging) + "</strong></p>"
+          + '<p class="row"><span>Terminal → hôtel</span><strong>' + euro(q.transfer) + "</strong></p>"
+          + (q.bag ? '<p class="row"><span>Soute</span><strong>' + euro(q.bag) + "</strong></p>" : "")
+          + (q.breakfast ? '<p class="row"><span>Petit-déjeuner</span><strong>' + euro(q.breakfast) + "</strong></p>" : "")
+          + (q.insurance ? '<p class="row"><span>Assurance</span><strong>' + euro(q.insurance) + "</strong></p>" : "")
+          + '<p class="row"><span>Total</span><strong>' + euro(q.total) + " sur " + euro(state.budget) + "</strong></p>"
+          + "<p>Paiement transport : " + euro(q.transport + q.bag) + ". Paiement hôtel : " + euro(q.lodging + q.breakfast + q.transfer) + ". Assurance, si elle est choisie : " + euro(q.insurance) + ", à part.</p>";
+        if (broken.length) {
+          alertBox.hidden = false;
+          alertBox.textContent = "Avec cette assurance, le séjour sort du cadre. Décochez-la, ou relevez le budget avant de tenir le séjour.";
+          button.disabled = true;
+        } else {
+          alertBox.hidden = true;
+          button.disabled = false;
+        }
+      }
+      box.addEventListener("change", paint);
+      paint();
+
+      document.getElementById("who").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var givens = page.querySelectorAll("[name=given]");
+        var families = page.querySelectorAll("[name=family]");
+        var people = [];
+        var missing = false;
+        givens.forEach(function (input, index) {
+          var given = input.value.trim();
+          var family = families[index].value.trim();
+          if (!given || !family) missing = true;
+          people.push({ kind: input.getAttribute("data-kind"), given: given, family: family });
+        });
+        var email = document.getElementById("email").value.trim();
+        var phone = document.getElementById("phone").value.replace(/\s/g, "");
+        if (missing || email.indexOf("@") < 0 || phone.length < 8) {
+          alertBox.hidden = false;
+          alertBox.textContent = "Chaque voyageur a un prénom et un nom. Le courriel et le téléphone servent à confirmer les deux contrats.";
+          return;
+        }
+        var next = Object.assign({}, state, { insurance: box.checked });
+        if (BORNE.fails(stay, next).length) return;
+        BORNE.saveParty({ email: email, phone: phone, people: people, insurance: box.checked });
+        location.href = "tenu.html?id=" + encodeURIComponent(stay.id);
+      });
+    }
+  </script>
+</body>
+</html>

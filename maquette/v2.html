@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BORNE — maquette v2, séjours dans le cadre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f3efe6;
+      --paper-2: #e6e0d2;
+      --ink: #1c1914;
+      --muted: #5c564c;
+      --line: #1c1914;
+      --green: #143f38;
+      --green-soft: #e4eee9;
+      --out: #6e2e26;
+      --out-bg: #f6e7e2;
+      --white: #fbfaf6;
+      --focus: #143f38;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.45;
+    }
+    a { color: var(--green); }
+    a:hover { text-decoration: none; }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 28px;
+      border-bottom: 1px solid rgba(28, 25, 20, 0.15);
+    }
+    .logo {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 640;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 18px;
+    }
+    .top nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    .top nav .here { color: var(--ink); font-weight: 600; }
+    main { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 80px; }
+    .kicker {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 520;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 12px;
+      max-width: 16ch;
+    }
+    .lead { max-width: 62ch; margin: 0 0 22px; color: var(--muted); }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; align-items: center; }
+    .presets span { font-size: 13px; color: var(--muted); margin-right: 4px; }
+    button, select, input[type="number"] { font: inherit; color: inherit; }
+    .presets button, .ghost {
+      background: transparent;
+      border: 1px solid rgba(28, 25, 20, 0.35);
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    .presets button[aria-pressed="true"] {
+      background: var(--green);
+      color: var(--paper);
+      border-color: var(--green);
+    }
+    .studio { display: grid; gap: 22px; align-items: start; }
+    .frame {
+      border: 3px solid var(--green);
+      background: var(--white);
+      padding: 22px 22px 8px;
+    }
+    .board { min-width: 0; }
+    .dream {
+      margin: 0 0 14px;
+      padding: 12px 14px;
+      background: var(--white);
+      border-left: 3px solid var(--green);
+    }
+    .frame h2 {
+      margin: 0 0 6px;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 22px;
+      font-weight: 520;
+    }
+    .fixed {
+      margin: 0 0 16px;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 22px;
+      line-height: 1.3;
+    }
+    .borne { padding: 12px 0; border-top: 1px solid rgba(28, 25, 20, 0.12); }
+    .mini { width: 4.2rem; font-size: 22px; }
+    .pair { display: flex; gap: 18px; flex-wrap: wrap; }
+    .pair label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+    .bigline { display: flex; align-items: baseline; gap: 8px; font-family: Fraunces, Georgia, serif; font-size: 22px; }
+    .check {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      align-items: center;
+    }
+    .borne p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    input[type="number"] {
+      width: 5.2rem;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 28px;
+      padding: 2px 6px;
+      border: none;
+      border-bottom: 2px solid var(--ink);
+      background: transparent;
+      border-radius: 0;
+    }
+    input[type="range"] { display: block; width: min(420px, 100%); margin: 8px 0 0; accent-color: var(--green); }
+    input:disabled { opacity: 0.38; }
+    .unit { white-space: nowrap; }
+    .checkline { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+    .ideas h2, .method h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 520;
+      font-size: 28px;
+      margin: 0 0 8px;
+    }
+    .frame select {
+      width: 100%;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 20px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid var(--ink);
+      padding: 2px 4px;
+    }
+    .check input { width: 1.15rem; height: 1.15rem; accent-color: var(--green); }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    #count {
+      margin: 0;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 28px;
+      line-height: 1.15;
+      max-width: 28ch;
+    }
+    .toolbar label { font-size: 14px; color: var(--muted); display: grid; gap: 4px; }
+    .toolbar select { font-family: Outfit, sans-serif; font-size: 16px; background: var(--white); border: 1px solid rgba(28,25,20,.35); padding: 6px 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+    .chips button { font: inherit; font-size: 13px; background: var(--white); border: 1px solid rgba(28,25,20,.35); border-radius: 999px; padding: 6px 10px; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 980px) {
+      .studio { grid-template-columns: minmax(300px, 380px) 1fr; }
+      .frame { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 1180px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    .gauges { display: grid; gap: 6px; margin-top: 4px; }
+    .gauge { display: grid; grid-template-columns: 64px 1fr auto; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+    .track { height: 6px; background: #e4ddd0; }
+    .track span { display: block; height: 100%; background: var(--green); }
+    .card {
+      background: var(--white);
+      border: 1px solid rgba(28, 25, 20, 0.16);
+      padding: 16px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card header h3 { margin: 0; font-size: 22px; font-family: Fraunces, Georgia, serif; font-weight: 520; }
+    .mode { margin: 0; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); }
+    .meta { margin: 0; color: var(--muted); font-size: 14px; }
+    .price {
+      margin: 8px 0 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .price strong { font-family: Fraunces, Georgia, serif; font-size: 34px; font-weight: 640; letter-spacing: -0.03em; }
+    .price span { font-size: 14px; color: var(--muted); }
+    .fact { margin: 0; }
+    .fact b { font-weight: 600; }
+    .slack { margin: 4px 0 0; font-size: 14px; color: var(--green); }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .actions button, .actions .go, .ideas button, dialog button {
+      background: var(--green);
+      color: var(--paper);
+      border: none;
+      padding: 10px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .actions .second, dialog .second {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid rgba(28, 25, 20, 0.35);
+    }
+    .detail {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(28, 25, 20, 0.12);
+      font-size: 15px;
+    }
+    .detail dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 8px 0; }
+    .detail dt { color: var(--muted); }
+    .detail dd { margin: 0; text-align: right; }
+    .warn {
+      background: var(--out-bg);
+      color: var(--out);
+      padding: 10px 12px;
+      margin: 8px 0 0;
+    }
+    .hors { margin-top: 22px; }
+    .hors summary { cursor: pointer; color: var(--out); font-weight: 600; }
+    .hors .card { background: var(--out-bg); }
+    .ideas { display: grid; gap: 10px; margin-top: 8px; }
+    .idea {
+      border: 1px dashed var(--out);
+      padding: 12px;
+      background: var(--white);
+    }
+    .idea p { margin: 4px 0 10px; }
+    .method {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(28, 25, 20, 0.15);
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 72ch;
+    }
+    dialog {
+      border: 3px solid var(--green);
+      background: var(--paper);
+      color: var(--ink);
+      width: min(520px, calc(100% - 24px));
+      padding: 22px;
+    }
+    dialog::backdrop { background: rgba(28, 25, 20, 0.45); }
+    dialog h3 { font-family: Fraunces, Georgia, serif; font-size: 28px; margin: 0 0 8px; }
+    .foot { display: flex; gap: 8px; margin-top: 16px; }
+    @media (max-width: 720px) {
+      .top { flex-direction: column; align-items: flex-start; padding: 14px; }
+      h1 { font-size: 34px; }
+      .fixed, select { font-size: 20px; }
+      .price strong { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../index.html">BORNE</a>
+    <nav>
+      <a href="../dossier.html">Dossier</a>
+      <a href="../presentation.html">Oral</a>
+      <a href="v1.html">Maquette v1</a>
+      <span class="here">Le cadre</span>
+    </nav>
+  </header>
+  <main>
+    <p class="kicker">Le cadre, puis seulement ce qui le tient</p>
+    <h1>Posez les bornes. Ne voyez que les séjours qui les tiennent.</h1>
+    <p class="lead">Un séjour, ici, c’est un transport et un hôtel ensemble. Il entre dans la liste seulement si le prix total, le temps en transports en commun et les autres bornes cochées sont tous respectés. La borne est incluse : 900&nbsp;€ et 30&nbsp;min comptent encore.</p>
+    <div class="presets" role="group" aria-label="Scénarios de démonstration">
+      <span>Scénarios</span>
+      <button type="button" data-preset="sujet" aria-pressed="true">900&nbsp;€ et 30&nbsp;min du centre</button>
+      <button type="button" data-preset="serre">Budget serré, 700&nbsp;€</button>
+      <button type="button" data-preset="plage">Le point qui compte : la plage</button>
+      <button type="button" data-preset="carbone">Plafond carbone</button>
+      <button type="button" data-preset="pmr">Chambre accessible</button>
+    </div>
+    <div class="studio">
+    <section class="frame" aria-label="Bornes du séjour">
+      <h2>Le cadre, dit en clair</h2>
+      <p class="fixed" id="party-line">2 adultes · Paris → Barcelone · 12–16 avril 2027 · 4 nuits</p>
+      <div class="borne">
+        <div class="pair">
+          <label>Adultes
+            <input id="adults" class="mini" type="number" min="1" max="4" step="1" value="2" inputmode="numeric">
+          </label>
+          <label>Enfants
+            <input id="children" class="mini" type="number" min="0" max="3" step="1" value="0" inputmode="numeric">
+          </label>
+        </div>
+        <p>Jusqu’à 2 personnes par chambre. Au-delà, une chambre de plus, au même tarif. L’enfant compte 75&nbsp;% du transport adulte. Départ Paris, arrivée Barcelone.</p>
+      </div>
+      <div class="borne">
+        <div class="pair">
+          <label>Aller
+            <input id="depart" type="date" value="2027-04-12">
+          </label>
+          <label>Retour
+            <input id="retour" type="date" value="2027-04-16">
+          </label>
+        </div>
+        <p>Cette maquette ne tarife que le 12–16 avril 2027. Les dates sont tenues sur le reçu.</p>
+      </div>
+      <div class="borne">
+        <label class="fieldname" for="budget">Budget maximum, tout compris</label>
+        <div class="bigline">
+          <input id="budget" type="number" min="400" max="1200" step="1" value="900" inputmode="numeric">
+          <span>€</span>
+        </div>
+        <input id="budget-range" type="range" min="400" max="1200" step="1" value="900" aria-label="Budget maximum en euros">
+        <p>Vol ou train + hôtel pour 4 nuits + trajet en transport public entre le terminal d’arrivée et l’hôtel. Cabine incluse. Pas de taxe ajoutée après.</p>
+      </div>
+      <div class="borne">
+        <label class="fieldname" for="minutes">Minutes maximum, transports en commun</label>
+        <div class="bigline">
+          <input id="minutes" type="number" min="8" max="70" step="1" value="30" inputmode="numeric">
+          <span>min</span>
+        </div>
+        <label class="fieldname" for="point">Jusqu’au point qui compte</label>
+        <select id="point">
+          <option value="catalunya">Plaça de Catalunya</option>
+          <option value="barceloneta">la Barceloneta</option>
+          <option value="sagrada">la Sagrada Família</option>
+        </select>
+        <input id="minutes-range" type="range" min="8" max="70" step="1" value="30" aria-label="Temps maximum en minutes">
+        <p>Ce temps n’est pas la durée du voyage Paris–Barcelone. C’est le trajet quotidien, une fois sur place, bagage cabine, jour de semaine. Les minutes du scénario sont illustratives : un cercle sur une carte mentirait, parce qu’un hôtel loin en kilomètres peut être proche en métro.</p>
+      </div>
+      <div class="borne">
+        <div class="checkline">
+          <label class="check" for="carbon-on"><input type="checkbox" id="carbon-on"> Tenir sous un plafond carbone</label>
+          <label for="carbon">Plafond
+            <input id="carbon" type="number" min="50" max="1000" step="1" value="200" disabled inputmode="numeric">
+            kg CO<sub>2</sub>e
+          </label>
+          <input id="carbon-range" type="range" min="50" max="1000" step="1" value="200" disabled aria-label="Plafond carbone en kilogrammes">
+        </div>
+        <p>Vol direct, 2 personnes : 747&nbsp;kg de transport + 48&nbsp;kg d’hébergement = 795&nbsp;kg. Train : 27 + 48 = 75&nbsp;kg. Une escale augmente le transport d’environ 18&nbsp;%. Décoché, le chiffre reste affiché et ne filtre pas.</p>
+      </div>
+      <div class="borne">
+        <label class="check"><input type="checkbox" id="access"> Chambre accessible, sans escalier à l’entrée</label>
+        <p>Si cette borne est cochée, on ne propose pas de la lâcher quand aucun séjour ne rentre.</p>
+      </div>
+      <div class="borne">
+        <label class="check"><input type="checkbox" id="calm"> Masquer les quartiers à pression touristique très forte</label>
+        <p>Information de contexte, pas une note morale. Ici : Barri Gòtic et Barceloneta plage.</p>
+      </div>
+      <div class="borne">
+        <label class="check"><input type="checkbox" id="direct"> Trajet direct seulement</label>
+        <p>Un vol avec escale est moins cher. Il sort de la liste tant que cette borne est cochée.</p>
+      </div>
+      <div class="borne">
+        <label class="check"><input type="checkbox" id="flexible"> Hôtel annulable au moins 2 jours avant</label>
+        <p>Le vol du scénario reste non échangeable. Seule la nuit d’hôtel est concernée.</p>
+      </div>
+      <div class="borne">
+        <label class="fieldname" for="arrive">Arrivée à Barcelone avant</label>
+        <select id="arrive">
+          <option value="0">Peu importe</option>
+          <option value="12">12 h</option>
+          <option value="18">18 h</option>
+          <option value="21">21 h, pas d’arrivée de nuit</option>
+        </select>
+      </div>
+      <div class="borne">
+        <label class="check"><input type="checkbox" id="bag"> Bagage en soute, dans le total</label>
+        <p>30&nbsp;€ par personne, aller-retour. La cabine est déjà incluse. Rien n’est ajouté à l’aéroport.</p>
+      </div>
+      <div class="borne">
+        <label class="check"><input type="checkbox" id="breakfast"> Petit-déjeuner, dans le total</label>
+        <p>12&nbsp;€ par personne et par nuit. Décoché, il est absent du prix, et il est dit absent.</p>
+      </div>
+      <div class="borne">
+        <label class="fieldname" for="score">Note minimale des avis</label>
+        <select id="score">
+          <option value="0">Peu importe</option>
+          <option value="8">8 et plus</option>
+          <option value="8.5">8,5 et plus</option>
+        </select>
+      </div>
+      <div class="borne">
+        <label class="fieldname" for="stars">Étoiles minimum</label>
+        <select id="stars">
+          <option value="0">Peu importe</option>
+          <option value="3">3 étoiles</option>
+          <option value="4">4 étoiles</option>
+        </select>
+      </div>
+      <div class="borne">
+        <label class="fieldname" for="area">Quartier</label>
+        <select id="area">
+          <option value="">Tous les quartiers</option>
+          <option value="Eixample">Eixample</option>
+          <option value="Barri Gòtic">Barri Gòtic</option>
+          <option value="Gràcia">Gràcia</option>
+          <option value="Sants">Sants</option>
+          <option value="Poblenou">Poblenou</option>
+          <option value="Sant Antoni">Sant Antoni</option>
+          <option value="Barceloneta">Barceloneta</option>
+          <option value="El Prat de Llobregat">El Prat de Llobregat</option>
+        </select>
+      </div>
+      <p><button type="button" class="ghost" id="reset">Réinitialiser tous les filtres</button></p>
+    </section>
+    <div class="board">
+    <div class="toolbar">
+      <p id="count" aria-live="polite"></p>
+      <label>Trier ce qui est dans le cadre
+        <select id="sort">
+          <option value="price">Prix total, du plus bas au plus haut</option>
+          <option value="carbon">Empreinte carbone, de la plus basse à la plus haute</option>
+          <option value="time">Temps le plus court jusqu’au point choisi</option>
+          <option value="margin">Plus grande marge sur le budget et le temps</option>
+        </select>
+      </label>
+    </div>
+    <p class="pactline" id="pactline"></p>
+    <div class="chips" id="chips"></div>
+    <div id="results"></div>
+    </div>
+    </div>
+    <section class="method" id="methode">
+      <h2>Ce que cette maquette calcule, et ce qu’elle ne calcule pas</h2>
+      <p>Distance retenue Paris–Barcelone : 830&nbsp;km. Vol, deux personnes, aller-retour : 830 × 2 × 0,225&nbsp;kg CO<sub>2</sub>e par passager-kilomètre × 2 = 747&nbsp;kg, plus 48&nbsp;kg d’hébergement (12&nbsp;kg par nuit et par chambre × 4), soit 795&nbsp;kg. Le facteur 0,225 est un ordre de grandeur de la Base Empreinte ADEME pour un avion de 101 à 220 sièges sur 500–1&nbsp;000&nbsp;km, traînées incluses. Train : 0,008&nbsp;kg par passager-kilomètre, hypothèse prudente mix France–Espagne, soit 27&nbsp;kg + 48&nbsp;kg = 75&nbsp;kg. Tous les vols directs du scénario partagent la même estimation : sans le type d’appareil, inventer un écart entre compagnies serait trompeur.</p>
+      <p>Les minutes ne viennent pas d’une API. Elles sont posées pour que la maquette montre un fait : l’ordre des kilomètres n’est pas l’ordre des minutes. Hotel Sants Estació est à 3,2&nbsp;km de Plaça de Catalunya et à 14&nbsp;min en métro. Sant Antoni 41 est à 1,5&nbsp;km et à 31&nbsp;min.</p>
+      <p>Aucune disponibilité, aucun paiement. Ouvrir un séjour mène au trajet, puis aux voyageurs, puis au reçu. Rien n’est envoyé.</p>
+    </section>
+  </main>
+  <dialog id="book" aria-labelledby="book-title"></dialog>
+  <script src="data.js"></script>
+  <script>
+    var presets = {
+      sujet: { budget: 900, maxMin: 30, point: "catalunya", carbonOn: false, carbon: 200, access: false, calm: false, sort: "price" },
+      serre: { budget: 700, maxMin: 30, point: "catalunya", carbonOn: false, carbon: 200, access: false, calm: false, sort: "price" },
+      plage: { budget: 900, maxMin: 30, point: "barceloneta", carbonOn: false, carbon: 200, access: false, calm: false, sort: "price" },
+      carbone: { budget: 900, maxMin: 30, point: "catalunya", carbonOn: true, carbon: 200, access: false, calm: false, sort: "price" },
+      pmr: { budget: 900, maxMin: 30, point: "catalunya", carbonOn: false, carbon: 200, access: true, calm: false, sort: "price" }
+    };
+
+    var state = Object.assign({ openId: null, preset: "sujet" }, BORNE.defaultState(), presets.sujet);
+    var initialPreset = new URLSearchParams(location.search).get("preset");
+
+    var budgetInput = document.getElementById("budget");
+    var budgetRange = document.getElementById("budget-range");
+    var minutesInput = document.getElementById("minutes");
+    var minutesRange = document.getElementById("minutes-range");
+    var pointSelect = document.getElementById("point");
+    var carbonOn = document.getElementById("carbon-on");
+    var carbonInput = document.getElementById("carbon");
+    var accessInput = document.getElementById("access");
+    var calmInput = document.getElementById("calm");
+    var adultsInput = document.getElementById("adults");
+    var childrenInput = document.getElementById("children");
+    var departInput = document.getElementById("depart");
+    var retourInput = document.getElementById("retour");
+    var directInput = document.getElementById("direct");
+    var flexibleInput = document.getElementById("flexible");
+    var arriveInput = document.getElementById("arrive");
+    var bagInput = document.getElementById("bag");
+    var breakfastInput = document.getElementById("breakfast");
+    var scoreInput = document.getElementById("score");
+    var starsInput = document.getElementById("stars");
+    var areaInput = document.getElementById("area");
+    var carbonRange = document.getElementById("carbon-range");
+    var resetButton = document.getElementById("reset");
+    var sortSelect = document.getElementById("sort");
+    var results = document.getElementById("results");
+    var count = document.getElementById("count");
+    var pactline = document.getElementById("pactline");
+
+    function clamp(n, min, max) {
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function readNumber(value, fallback, min, max) {
+      if (value === "") return fallback;
+      var n = Number(value);
+      if (!Number.isFinite(n)) return fallback;
+      return clamp(Math.round(n), min, max);
+    }
+
+    function euro(n) {
+      return n + "\u00a0€";
+    }
+
+    function fails(p, s) {
+      return BORNE.fails(p, s);
+    }
+
+    function totalOf(p, s) { return BORNE.price(p, s || state); }
+    function co2Of(p, s) { return BORNE.co2(p, s || state); }
+
+    function reasonText(p, reason) {
+      if (reason.key === "budget") return "Dépasse le budget de " + reason.overflow + "\u00a0€ (total " + euro(totalOf(p)) + ").";
+      if (reason.key === "time") return reason.overflow + "\u00a0min au-delà de la borne (" + p.times[state.point] + "\u00a0min).";
+      if (reason.key === "carbon") return co2Of(p) + "\u00a0kg CO₂e, au-dessus du plafond de " + state.carbon + "\u00a0kg.";
+      if (reason.key === "access") return p.accessNote || "Pas de chambre accessible.";
+      if (reason.key === "pressure") return "Quartier à pression touristique très forte (" + p.area + ").";
+      if (reason.key === "stops") return "Vol avec escale. La borne demande un trajet direct.";
+      if (reason.key === "flexible") return "Hôtel non remboursable.";
+      if (reason.key === "arrive") return "Arrivée à " + p.arriveHour + "\u00a0h, après la borne de " + state.arriveBy + "\u00a0h.";
+      if (reason.key === "dates") return "Les prix de la maquette couvrent seulement le 12–16 avril 2027.";
+      if (reason.key === "score") return "Note " + BORNE.scoreOf(p).toFixed(1).replace(".", ",") + ", sous le minimum choisi.";
+      if (reason.key === "stars") return (p.sheet ? p.sheet.stars : 0) + " étoiles, sous le minimum choisi.";
+      if (reason.key === "area") return "Quartier " + p.area + ", différent du quartier demandé.";
+      return "";
+    }
+
+    function suggestions(list, s) {
+      var pool = list.filter(function (p) {
+        if (s.access && !p.access) return false;
+        return true;
+      });
+      var ideas = [];
+      if (!BORNE.datesOk(s)) {
+        return {
+          ideas: [{
+            key: "dates",
+            value: 1,
+            ratio: 0,
+            title: "Revenir au 12–16 avril 2027",
+            text: "Les prix de cette maquette n’existent que pour ces quatre nuits. Une autre date ne doit pas afficher un faux tarif."
+          }],
+          pool: pool
+        };
+      }
+      function only(key) {
+        return pool.filter(function (p) {
+          var f = fails(p, s);
+          return f.length === 1 && f[0].key === key;
+        });
+      }
+      var budgetHits = only("budget");
+      if (budgetHits.length) {
+        budgetHits.sort(function (a, b) { return totalOf(a) - totalOf(b); });
+        var b = budgetHits[0];
+        ideas.push({
+          key: "budget",
+          value: totalOf(b),
+          ratio: (totalOf(b) - s.budget) / s.budget,
+          title: "Monter le budget à " + euro(totalOf(b)),
+          text: b.lodging + " en " + (b.mode === "train" ? "train" : "vol") + " entre, à " + b.times[s.point] + "\u00a0min de " + BORNE.pointById(s.point).short + "."
+        });
+      }
+      var timeHits = only("time");
+      if (timeHits.length) {
+        timeHits.sort(function (a, b) { return a.times[s.point] - b.times[s.point]; });
+        var t = timeHits[0];
+        ideas.push({
+          key: "time",
+          value: t.times[s.point],
+          ratio: (t.times[s.point] - s.maxMin) / s.maxMin,
+          title: "Accepter " + t.times[s.point] + "\u00a0min au lieu de " + s.maxMin,
+          text: t.lodging + " (" + t.area + ", pression " + t.pressure + ") entre, pour " + euro(totalOf(t)) + "."
+        });
+      }
+      var carbonHits = only("carbon");
+      if (carbonHits.length) {
+        carbonHits.sort(function (a, b) { return co2Of(a) - co2Of(b); });
+        var c = carbonHits[0];
+        ideas.push({
+          key: "carbon",
+          value: co2Of(c),
+          ratio: (co2Of(c) - s.carbon) / Math.max(s.carbon, 1),
+          title: "Monter le plafond carbone à " + co2Of(c) + "\u00a0kg",
+          text: "Cela fait entrer des vols. L’ordre de grandeur change : ce n’est pas une retouche. Le premier séjour concerné est " + c.lodging + " en " + (c.mode === "train" ? "train" : "vol") + "."
+        });
+      }
+      var pressureHits = only("pressure");
+      if (pressureHits.length) {
+        pressureHits.sort(function (a, b) { return totalOf(a) - totalOf(b); });
+        var pr = pressureHits[0];
+        ideas.push({
+          key: "pressure",
+          value: 1,
+          ratio: 0.2,
+          title: "Réinclure les quartiers à pression très forte",
+          text: pr.lodging + " (" + pr.area + ") rentre alors, à " + pr.times[s.point] + "\u00a0min et " + euro(totalOf(pr)) + "."
+        });
+      }
+      var stopHits = only("stops");
+      if (stopHits.length) {
+        stopHits.sort(function (a, b) { return totalOf(a) - totalOf(b); });
+        ideas.push({
+          key: "stops",
+          value: 1,
+          ratio: 0.15,
+          title: "Autoriser une escale",
+          text: stopHits[0].lodging + " en vol avec escale entre, pour " + euro(totalOf(stopHits[0])) + "."
+        });
+      }
+      var flexHits = only("flexible");
+      if (flexHits.length) {
+        flexHits.sort(function (a, b) { return totalOf(a) - totalOf(b); });
+        ideas.push({
+          key: "flexible",
+          value: 1,
+          ratio: 0.25,
+          title: "Accepter un hôtel non remboursable",
+          text: flexHits[0].lodging + " rentre, pour " + euro(totalOf(flexHits[0])) + ". Ce n’est pas un petit écart : l’annulation disparaît."
+        });
+      }
+      var arriveHits = only("arrive");
+      if (arriveHits.length) {
+        arriveHits.sort(function (a, b) { return a.arriveHour - b.arriveHour; });
+        ideas.push({
+          key: "arrive",
+          value: arriveHits[0].arriveHour,
+          ratio: 0.2,
+          title: "Accepter une arrivée jusqu’à " + arriveHits[0].arriveHour + " h",
+          text: arriveHits[0].lodging + " arrive à " + arriveHits[0].arriveHour + " h."
+        });
+      }
+      ["score", "stars", "area"].forEach(function (key) {
+        var hits = only(key);
+        if (!hits.length) return;
+        var titles = {
+          score: "Retirer la note minimale",
+          stars: "Retirer le minimum d’étoiles",
+          area: "Afficher tous les quartiers"
+        };
+        ideas.push({
+          key: key,
+          value: 0,
+          ratio: 0.12,
+          title: titles[key],
+          text: hits[0].lodging + " rentre alors."
+        });
+      });
+      if (only("dates").length) {
+        ideas.push({
+          key: "dates",
+          value: 1,
+          ratio: 0.05,
+          title: "Revenir au 12–16 avril 2027",
+          text: "Les prix de cette maquette n’existent que pour ces dates."
+        });
+      }
+      ideas.sort(function (a, b) { return a.ratio - b.ratio; });
+      return { ideas: ideas.slice(0, 3), pool: pool };
+    }
+
+    function closest(pool, s) {
+      var best = null;
+      var bestD = Infinity;
+      pool.forEach(function (p) {
+        var d = 0;
+        d += Math.max(0, totalOf(p) - s.budget) / s.budget;
+        d += Math.max(0, p.times[s.point] - s.maxMin) / s.maxMin;
+        if (s.carbonOn) d += Math.max(0, co2Of(p) - s.carbon) / Math.max(s.carbon, 1);
+        if (s.calm && p.pressure === "très forte") d += 0.2;
+        if (d < bestD) { bestD = d; best = p; }
+      });
+      return best;
+    }
+
+    function modeLabel(p) {
+      if (p.mode === "train") return "Train direct · " + p.carrier;
+      if (p.stops > 0) return "Vol · " + p.stops + " escale · " + p.carrier;
+      return "Vol direct · " + p.carrier;
+    }
+
+    function gauge(label, used, limit, unit) {
+      var ratio = Math.max(0, Math.min(1, used / limit));
+      return '<div class="gauge"><span>' + label + '</span><span class="track"><span style="width:' + Math.round(ratio * 100) + '%"></span></span><span>' + used + unit + '</span></div>';
+    }
+
+    function card(p, inside) {
+      var total = totalOf(p);
+      var q = BORNE.quote(p, state);
+      var minutes = p.times[state.point];
+      var point = BORNE.pointById(state.point);
+      var reasons = fails(p, state).map(function (r) { return reasonText(p, r); }).join(" ");
+      var parts = [q.transport, q.lodging, q.transfer];
+      if (q.bag) parts.push(q.bag);
+      if (q.breakfast) parts.push(q.breakfast);
+      var html = '<article class="card" id="sejour-' + p.id + '">';
+      html += '<header><p class="mode">' + modeLabel(p) + "</p><h3>" + p.lodging + "</h3>";
+      html += '<p class="meta">' + p.area + " · " + p.kind.toLowerCase() + " · pression touristique " + p.pressure + "</p></header>";
+      html += '<p class="price"><strong>' + euro(total) + '</strong><span>' + parts.join(" + ") + " €</span></p>";
+      html += '<p class="fact"><b>' + minutes + " min</b> de " + point.short + " · " + p.link + "</p>";
+      var parts = BORNE.co2Parts(p, state);
+      html += '<p class="fact"><b>' + parts.total + " kg CO₂e</b> · transport " + parts.transport + " kg + hébergement " + parts.lodging + " kg</p>";
+      if (p.stops > 0) html += '<p class="fact">Escale comprise dans l’horaire.</p>';
+      if (!p.flexible) html += '<p class="fact">Hôtel non remboursable.</p>';
+      if (inside && !p.access) html += '<p class="fact">' + (p.accessNote || "Sans chambre accessible") + "</p>";
+      if (inside) {
+        html += '<div class="gauges">';
+        html += gauge("Budget", total, state.budget, " €");
+        html += gauge("Temps", minutes, state.maxMin, " min");
+        if (state.carbonOn) html += gauge("Carbone", parts.total, state.carbon, " kg");
+        html += "</div>";
+        html += '<p class="slack">Marge ' + (state.budget - total) + "\u00a0€ · " + (state.maxMin - minutes) + "\u00a0min</p>";
+        html += '<div class="actions"><a class="go" href="sejour.html?id=' + encodeURIComponent(p.id) + '">Ouvrir le séjour</a></div>';
+      } else {
+        html += '<p class="warn">' + reasons + "</p>";
+        html += '<div class="actions"><a class="go second" href="sejour.html?id=' + encodeURIComponent(p.id) + '">Voir pourquoi c’est hors cadre</a></div>';
+      }
+      html += "</article>";
+      return html;
+    }
+
+    function render() {
+      var list = BORNE.packages.slice();
+      var inside = list.filter(function (p) { return fails(p, state).length === 0; });
+      var outside = list.filter(function (p) { return fails(p, state).length > 0; });
+      inside.sort(function (a, b) {
+        if (state.sort === "time") return a.times[state.point] - b.times[state.point] || totalOf(a) - totalOf(b);
+        if (state.sort === "carbon") return co2Of(a) - co2Of(b) || totalOf(a) - totalOf(b);
+        if (state.sort === "margin") {
+          var ma = (state.budget - totalOf(a)) / state.budget + (state.maxMin - a.times[state.point]) / state.maxMin;
+          var mb = (state.budget - totalOf(b)) / state.budget + (state.maxMin - b.times[state.point]) / state.maxMin;
+          return mb - ma;
+        }
+        return totalOf(a) - totalOf(b);
+      });
+      outside.sort(function (a, b) { return fails(a, state).length - fails(b, state).length || totalOf(a) - totalOf(b); });
+
+      var point = BORNE.pointById(state.point);
+      var bits = ["≤ " + euro(state.budget), "≤ " + state.maxMin + "\u00a0min de " + point.short + " en transports en commun"];
+      if (state.carbonOn) bits.push("≤ " + state.carbon + "\u00a0kg CO₂e");
+      if (state.access) bits.push("chambre accessible");
+      if (state.calm) bits.push("hors pression très forte");
+      if (state.directOnly) bits.push("trajet direct");
+      if (state.flexible) bits.push("hôtel annulable");
+      if (state.arriveBy) bits.push("arrivée avant " + state.arriveBy + " h");
+      if (state.bag) bits.push("soute incluse");
+      if (state.breakfast) bits.push("petit-déjeuner inclus");
+      if (state.area) bits.push(state.area);
+      if (state.minScore) bits.push("note ≥ " + String(state.minScore).replace(".", ","));
+      if (state.minStars) bits.push(state.minStars + " étoiles minimum");
+      var who = state.adults + (state.adults > 1 ? " adultes" : " adulte");
+      if (state.children) who += " · " + state.children + (state.children > 1 ? " enfants" : " enfant");
+      document.getElementById("party-line").textContent = who + " · Paris → Barcelone · 12–16 avril 2027 · 4 nuits";
+      pactline.textContent = "Dans le cadre : " + bits.join(" · ") + ".";
+      var chipList = [];
+      function addChip(key, label) { chipList.push('<button type="button" data-clear="' + key + '">' + label + " ×</button>"); }
+      if (state.carbonOn) addChip("carbonOn", "≤ " + state.carbon + " kg");
+      if (state.access) addChip("access", "Accessible");
+      if (state.calm) addChip("calm", "Pression faible");
+      if (state.directOnly) addChip("directOnly", "Direct");
+      if (state.flexible) addChip("flexible", "Annulable");
+      if (state.arriveBy) addChip("arriveBy", "Avant " + state.arriveBy + " h");
+      if (state.bag) addChip("bag", "Soute");
+      if (state.breakfast) addChip("breakfast", "Petit-déjeuner");
+      if (state.minScore) addChip("minScore", "Note ≥ " + String(state.minScore).replace(".", ","));
+      if (state.minStars) addChip("minStars", state.minStars + " étoiles");
+      if (state.area) addChip("area", state.area);
+      document.getElementById("chips").innerHTML = chipList.join("");
+
+      if (inside.length === 0) {
+        count.textContent = "Aucun séjour ne tient dans ce cadre.";
+      } else if (inside.length === 1) {
+        count.textContent = "1 séjour tient dans le cadre.";
+      } else {
+        count.textContent = inside.length + " séjours tiennent dans le cadre.";
+      }
+
+      var nearest = list.slice().sort(function (a, b) {
+        return a.times[state.point] - b.times[state.point] || totalOf(a) - totalOf(b);
+      })[0];
+      var nearestInside = fails(nearest, state).length === 0;
+      var html = '<p class="dream">' + (nearestInside
+        ? "Le plus près du point choisi est déjà dans le cadre : " + nearest.lodging + ", " + nearest.times[state.point] + "\u00a0min. L’offre rêvée et l’offre tenue sont la même."
+        : "Le plus près, " + nearest.lodging + " à " + nearest.times[state.point] + "\u00a0min, est hors cadre. Il ne passe pas devant un séjour qui tient.") + "</p>";
+      if (inside.length) {
+        html += '<div class="grid">' + inside.map(function (p) { return card(p, true); }).join("") + "</div>";
+      } else {
+        var pack = suggestions(list, state);
+        html += '<div class="ideas">';
+        if (state.access) {
+          html += '<p class="warn">L’accessibilité reste une borne. On ne propose pas de la retirer pour faire apparaître un séjour.</p>';
+        }
+        if (pack.ideas.length) {
+          var small = pack.ideas[0].ratio < 0.08;
+          html += "<h2>" + (small ? "Le plus petit écart" : "Ce qu’il faudrait lâcher, du plus petit mouvement au plus grand") + "</h2>";
+          pack.ideas.forEach(function (idea) {
+            html += '<article class="idea"><h3>' + idea.title + "</h3><p>" + idea.text + "</p>";
+            html += '<button type="button" data-action="apply" data-key="' + idea.key + '" data-value="' + idea.value + '">Appliquer cette borne</button></article>';
+          });
+        } else if (pack.pool.length) {
+          var near = closest(pack.pool, state);
+          html += "<h2>Il faut bouger au moins deux bornes</h2>";
+          html += '<article class="idea"><h3>' + near.lodging + " en " + (near.mode === "train" ? "train" : "vol") + "</h3>";
+          html += "<p>Total " + euro(totalOf(near)) + ", " + near.times[state.point] + "\u00a0min, " + co2Of(near) + "\u00a0kg. C’est le séjour qui demande le moins de mouvement, parmi ceux qui respectent l’accessibilité si vous l’avez exigée.</p>";
+          html += '<button type="button" data-action="apply-near" data-id="' + near.id + '">Ajuster les bornes sur ce séjour</button></article>';
+        } else {
+          html += "<p>Aucune chambre accessible dans ce scénario ne peut être proposée. La borne d’accessibilité est tenue : la liste reste vide.</p>";
+        }
+        html += "</div>";
+      }
+
+      if (outside.length) {
+        html += '<details class="hors"' + (inside.length ? "" : " open") + ">";
+        html += "<summary>" + outside.length + (outside.length > 1 ? " séjours hors cadre, et pourquoi" : " séjour hors cadre, et pourquoi") + "</summary>";
+        html += '<div class="grid">' + outside.map(function (p) { return card(p, false); }).join("") + "</div></details>";
+      }
+      results.innerHTML = html;
+      BORNE.saveState(state);
+
+      document.querySelectorAll("[data-preset]").forEach(function (btn) {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-preset") === state.preset ? "true" : "false");
+      });
+    }
+
+    function syncControls() {
+      budgetInput.value = state.budget;
+      budgetRange.value = state.budget;
+      minutesInput.value = state.maxMin;
+      minutesRange.value = state.maxMin;
+      pointSelect.value = state.point;
+      carbonOn.checked = state.carbonOn;
+      carbonInput.value = state.carbon;
+      carbonInput.disabled = !state.carbonOn;
+      carbonRange.value = state.carbon;
+      carbonRange.disabled = !state.carbonOn;
+      scoreInput.value = String(state.minScore || 0);
+      starsInput.value = String(state.minStars || 0);
+      areaInput.value = state.area || "";
+      accessInput.checked = state.access;
+      calmInput.checked = state.calm;
+      sortSelect.value = state.sort;
+      adultsInput.value = state.adults;
+      childrenInput.value = state.children;
+      departInput.value = state.depart;
+      retourInput.value = state.retour;
+      directInput.checked = state.directOnly;
+      flexibleInput.checked = state.flexible;
+      arriveInput.value = String(state.arriveBy || 0);
+      bagInput.checked = state.bag;
+      breakfastInput.checked = state.breakfast;
+    }
+
+    function applyPreset(name, doRender) {
+      var next = presets[name];
+      if (!next) return;
+      var fresh = BORNE.defaultState();
+      Object.keys(fresh).forEach(function (key) { state[key] = fresh[key]; });
+      Object.keys(next).forEach(function (key) { state[key] = next[key]; });
+      state.preset = name;
+      state.openId = null;
+      syncControls();
+      if (doRender !== false) render();
+    }
+
+    function markCustom() {
+      state.preset = "";
+    }
+
+    budgetInput.addEventListener("input", function () {
+      var n = Number(budgetInput.value);
+      if (!Number.isFinite(n) || n < 400 || n > 1200) return;
+      state.budget = Math.round(n);
+      budgetRange.value = state.budget;
+      markCustom();
+      render();
+    });
+    budgetInput.addEventListener("change", function () {
+      state.budget = clamp(Math.round(Number(budgetInput.value) || state.budget), 400, 1200);
+      budgetInput.value = state.budget;
+      budgetRange.value = state.budget;
+      markCustom();
+      render();
+    });
+    budgetRange.addEventListener("input", function () {
+      state.budget = Number(budgetRange.value);
+      budgetInput.value = state.budget;
+      markCustom();
+      render();
+    });
+    minutesInput.addEventListener("input", function () {
+      var n = Number(minutesInput.value);
+      if (!Number.isFinite(n) || n < 8 || n > 70) return;
+      state.maxMin = Math.round(n);
+      minutesRange.value = state.maxMin;
+      markCustom();
+      render();
+    });
+    minutesInput.addEventListener("change", function () {
+      state.maxMin = clamp(Math.round(Number(minutesInput.value) || state.maxMin), 8, 70);
+      minutesInput.value = state.maxMin;
+      minutesRange.value = state.maxMin;
+      markCustom();
+      render();
+    });
+    minutesRange.addEventListener("input", function () {
+      state.maxMin = Number(minutesRange.value);
+      minutesInput.value = state.maxMin;
+      markCustom();
+      render();
+    });
+    pointSelect.addEventListener("change", function () {
+      state.point = pointSelect.value;
+      markCustom();
+      render();
+    });
+    carbonOn.addEventListener("change", function () {
+      state.carbonOn = carbonOn.checked;
+      carbonInput.disabled = !state.carbonOn;
+      carbonRange.disabled = !state.carbonOn;
+      markCustom();
+      render();
+    });
+    carbonRange.addEventListener("input", function () {
+      state.carbon = Number(carbonRange.value);
+      carbonInput.value = state.carbon;
+      state.carbonOn = true;
+      carbonOn.checked = true;
+      carbonInput.disabled = false;
+      carbonRange.disabled = false;
+      markCustom();
+      render();
+    });
+    carbonInput.addEventListener("input", function () {
+      var n = Number(carbonInput.value);
+      if (!Number.isFinite(n) || n < 50 || n > 1000) return;
+      state.carbon = Math.round(n);
+      carbonRange.value = state.carbon;
+      state.carbonOn = true;
+      carbonOn.checked = true;
+      carbonInput.disabled = false;
+      carbonRange.disabled = false;
+      markCustom();
+      render();
+    });
+    carbonInput.addEventListener("change", function () {
+      state.carbon = clamp(Math.round(Number(carbonInput.value) || state.carbon), 50, 1000);
+      carbonInput.value = state.carbon;
+      carbonRange.value = state.carbon;
+      markCustom();
+      render();
+    });
+    accessInput.addEventListener("change", function () {
+      state.access = accessInput.checked;
+      markCustom();
+      render();
+    });
+    calmInput.addEventListener("change", function () {
+      state.calm = calmInput.checked;
+      markCustom();
+      render();
+    });
+    function bindCount(input, key, min, max) {
+      input.addEventListener("input", function () {
+        var n = Number(input.value);
+        if (!Number.isFinite(n) || n < min || n > max) return;
+        state[key] = Math.round(n);
+        markCustom();
+        render();
+      });
+      input.addEventListener("change", function () {
+        state[key] = clamp(Math.round(Number(input.value) || state[key]), min, max);
+        input.value = state[key];
+        markCustom();
+        render();
+      });
+    }
+    bindCount(adultsInput, "adults", 1, 4);
+    bindCount(childrenInput, "children", 0, 3);
+    departInput.addEventListener("change", function () {
+      state.depart = departInput.value;
+      markCustom();
+      render();
+    });
+    retourInput.addEventListener("change", function () {
+      state.retour = retourInput.value;
+      markCustom();
+      render();
+    });
+    directInput.addEventListener("change", function () {
+      state.directOnly = directInput.checked;
+      markCustom();
+      render();
+    });
+    flexibleInput.addEventListener("change", function () {
+      state.flexible = flexibleInput.checked;
+      markCustom();
+      render();
+    });
+    arriveInput.addEventListener("change", function () {
+      state.arriveBy = Number(arriveInput.value) || 0;
+      markCustom();
+      render();
+    });
+    bagInput.addEventListener("change", function () {
+      state.bag = bagInput.checked;
+      markCustom();
+      render();
+    });
+    breakfastInput.addEventListener("change", function () {
+      state.breakfast = breakfastInput.checked;
+      markCustom();
+      render();
+    });
+    scoreInput.addEventListener("change", function () {
+      state.minScore = Number(scoreInput.value) || 0;
+      markCustom();
+      render();
+    });
+    starsInput.addEventListener("change", function () {
+      state.minStars = Number(starsInput.value) || 0;
+      markCustom();
+      render();
+    });
+    areaInput.addEventListener("change", function () {
+      state.area = areaInput.value;
+      markCustom();
+      render();
+    });
+    resetButton.addEventListener("click", function () {
+      applyPreset("sujet");
+    });
+    document.getElementById("chips").addEventListener("click", function (event) {
+      var key = event.target.getAttribute("data-clear");
+      if (!key) return;
+      if (key === "carbonOn") state.carbonOn = false;
+      if (key === "access") state.access = false;
+      if (key === "calm") state.calm = false;
+      if (key === "directOnly") state.directOnly = false;
+      if (key === "flexible") state.flexible = false;
+      if (key === "arriveBy") state.arriveBy = 0;
+      if (key === "bag") state.bag = false;
+      if (key === "breakfast") state.breakfast = false;
+      if (key === "minScore") state.minScore = 0;
+      if (key === "minStars") state.minStars = 0;
+      if (key === "area") state.area = "";
+      markCustom();
+      syncControls();
+      render();
+    });
+    sortSelect.addEventListener("change", function () {
+      state.sort = sortSelect.value;
+      markCustom();
+      render();
+    });
+
+    document.querySelector(".presets").addEventListener("click", function (event) {
+      var btn = event.target.closest("[data-preset]");
+      if (!btn) return;
+      applyPreset(btn.getAttribute("data-preset"));
+    });
+
+    results.addEventListener("click", function (event) {
+      var btn = event.target.closest("[data-action]");
+      if (!btn) return;
+      var action = btn.getAttribute("data-action");
+      if (action === "toggle") {
+        var id = btn.getAttribute("data-id");
+        state.openId = state.openId === id ? null : id;
+        render();
+        var el = document.getElementById("sejour-" + id);
+        if (el) el.scrollIntoView({ block: "nearest" });
+      }
+      if (action === "book") openBook(btn.getAttribute("data-id"));
+      if (action === "apply") {
+        var key = btn.getAttribute("data-key");
+        var value = Number(btn.getAttribute("data-value"));
+        if (key === "budget") state.budget = value;
+        if (key === "time") state.maxMin = value;
+        if (key === "carbon") { state.carbonOn = true; state.carbon = value; }
+        if (key === "pressure") state.calm = false;
+        if (key === "stops") state.directOnly = false;
+        if (key === "flexible") state.flexible = false;
+        if (key === "arrive") state.arriveBy = value;
+        if (key === "dates") { state.depart = "2027-04-12"; state.retour = "2027-04-16"; }
+        if (key === "score") state.minScore = 0;
+        if (key === "stars") state.minStars = 0;
+        if (key === "area") state.area = "";
+        state.openId = null;
+        markCustom();
+        syncControls();
+        render();
+      }
+      if (action === "apply-near") {
+        var found = BORNE.packages.filter(function (p) { return p.id === btn.getAttribute("data-id"); })[0];
+        if (!found) return;
+        state.budget = Math.max(state.budget, totalOf(found));
+        state.maxMin = Math.max(state.maxMin, found.times[state.point]);
+        if (state.carbonOn) state.carbon = Math.max(state.carbon, co2Of(found));
+        if (found.pressure === "très forte") state.calm = false;
+        state.openId = found.id;
+        markCustom();
+        syncControls();
+        render();
+      }
+    });
+
+    function openBook(id) {
+      var p = BORNE.packages.filter(function (item) { return item.id === id; })[0];
+      if (!p || fails(p, state).length) return;
+      var dlg = document.getElementById("book");
+      dlg.innerHTML =
+        '<h3 id="book-title">Rien n’est réservé</h3>' +
+        "<p>Maquette : aucun paiement, aucun envoi. Dans le service, cette étape ouvrirait le transport puis l’hôtel, séparément, au prix déjà complet, sans option précochée.</p>" +
+        "<p><strong>" + p.lodging + "</strong> · " + modeLabel(p) + "<br>" +
+        euro(totalOf(p)) + " · " + p.times[state.point] + "\u00a0min de " + BORNE.pointById(state.point).short + ".</p>" +
+        '<div class="foot"><button type="button" class="second" id="close-book">Revenir aux séjours</button></div>';
+      dlg.showModal();
+      document.getElementById("close-book").focus();
+      document.getElementById("close-book").onclick = function () { dlg.close(); };
+    }
+
+    if (initialPreset && presets[initialPreset]) applyPreset(initialPreset);
+    else {
+      var saved = BORNE.loadState();
+      if (saved) {
+        Object.keys(saved).forEach(function (key) { state[key] = saved[key]; });
+        state.preset = "";
+        state.openId = null;
+      }
+      syncControls();
+      render();
+    }
+  </script>
+</body>
+</html>

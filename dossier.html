@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BORNE — dossier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper: #f3efe6; --ink: #1c1914; --muted: #5c564c; --green: #143f38; --white: #fbfaf6; --line: rgba(28,25,20,.16); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Source Serif 4", Georgia, serif; font-size: 19px; line-height: 1.55; }
+    a { color: var(--green); }
+    .layout { display: grid; grid-template-columns: 220px 1fr; }
+    nav { position: sticky; top: 0; align-self: start; padding: 28px 18px; font-family: Outfit, sans-serif; font-size: 14px; }
+    nav a { display: block; color: var(--ink); text-decoration: none; padding: 4px 0; }
+    nav a:hover { color: var(--green); }
+    nav .mark { font-family: Fraunces, Georgia, serif; letter-spacing: 0.1em; margin: 0 0 12px; }
+    main { width: min(820px, calc(100% - 28px)); padding: 36px 8px 80px; }
+    h1 { font-family: Fraunces, Georgia, serif; font-weight: 520; font-size: clamp(40px, 6vw, 60px); line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 12px; }
+    h2 { font-family: Fraunces, Georgia, serif; font-weight: 520; font-size: 32px; margin: 2.2em 0 0.4em; }
+    h3 { font-family: Outfit, sans-serif; font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; margin: 1.6em 0 0.4em; }
+    .lead, .note { color: var(--muted); }
+    .note { font-family: Outfit, sans-serif; font-size: 15px; background: var(--white); border-left: 3px solid var(--green); padding: 10px 14px; }
+    table { width: 100%; border-collapse: collapse; font-family: Outfit, sans-serif; font-size: 15px; background: var(--white); margin: 12px 0 18px; }
+    th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 8px; vertical-align: top; }
+    th { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .map { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; font-family: Outfit, sans-serif; font-size: 15px; }
+    .map article { background: var(--white); border: 1px solid var(--line); padding: 12px; }
+    .map h3 { margin: 0 0 6px; text-transform: none; letter-spacing: 0; font-size: 15px; }
+    .map p { margin: 0; }
+    .wide { grid-column: 1 / -1; }
+    ol, ul { padding-left: 1.2em; }
+    code { font-family: Outfit, sans-serif; font-size: 0.92em; }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { position: static; border-bottom: 1px solid var(--line); }
+      .map { grid-template-columns: 1fr; }
+    }
+    @media print {
+      nav { display: none; }
+      .layout { display: block; }
+      a { color: inherit; }
+      h2 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <nav>
+      <p class="mark">BORNE</p>
+      <a href="index.html">Accueil</a>
+      <a href="#besoin">1. Besoin</a>
+      <a href="#recueil">2. Recueil</a>
+      <a href="#cadre">3. Cadre</a>
+      <a href="#orga">4. Organisation</a>
+      <a href="#concurrence">5. Concurrence</a>
+      <a href="#solution">6. Solution</a>
+      <a href="#test">7. Test</a>
+      <a href="#clients">8. Clients</a>
+      <a href="#sources">Sources</a>
+      <a href="maquette/v2.html">Maquette v2</a>
+      <a href="presentation.html">Oral</a>
+    </nav>
+    <main>
+      <p class="lead">Dossier de design management · réservation de vacances, hôtel et transport</p>
+      <h1>BORNE. Le séjour qui tient.</h1>
+      <p>Ce dossier suit les huit temps de <em>De l’idée à la solution</em>. Il s’appuie sur le séminaire : comprendre un besoin, le cadrer, proposer une offre souhaitable, la maquetter, la tester, dire à qui elle s’adresse et comment elle peut tenir économiquement. Les cinq compétences du barème sont le fil : besoins, dimensions sociales et environnementales, proposition de valeur, maquette v1 puis v2, modèle durable.</p>
+      <p class="note">Les personas sont des hypothèses de conception, pas des personnes interviewées. Les prix, les horaires et les minutes de la maquette sont un scénario cohérent, pas un catalogue. Les scénarios décrits dans la partie test ont été joués sur les maquettes. Le guide d’entretien est prêt ; le terrain, non.</p>
+
+      <h2 id="besoin">1. Identifier le problème et le besoin</h2>
+      <h3>Le besoin</h3>
+      <p>Réserver des vacances, ce n’est pas « trouver un vol » puis « trouver un hôtel ». C’est décider d’un séjour qui reste à l’intérieur de limites déjà connues de la personne : un budget maximum pour l’ensemble, un temps maximum pour rejoindre le point qui compte une fois sur place, et parfois d’autres refus — un plafond d’émissions, une chambre sans escalier, un quartier qu’on ne veut pas.</p>
+      <h3>Symptômes, à part</h3>
+      <ul>
+        <li>Trop d’onglets, trop d’offres, une heure pour une décision qui devrait être plus courte.</li>
+        <li>La peur d’un supplément à la fin : taxe, bagage, transfert.</li>
+        <li>« À 2 km du centre », qui ne dit pas si l’on y est en 15 minutes de métro ou en 40 avec un changement.</li>
+        <li>Le message de rareté, qui presse sans informer.</li>
+      </ul>
+      <p>Ces symptômes décrivent la fatigue et la méfiance. Le besoin est en amont : <strong>ne voir que des séjours qui tiennent</strong>, et comprendre le plus petit mouvement si aucun ne tient.</p>
+      <h3>Enjeux</h3>
+      <ul>
+        <li><strong>Argent.</strong> Le dépassement naît souvent de l’addition que l’interface ne fait pas : nuit × nombre de nuits + vol + trajet depuis le terminal.</li>
+        <li><strong>Temps de vacances.</strong> Trente minutes de plus, matin et soir, ce n’est pas un détail de carte. C’est le petit-déjeuner et le dernier métro.</li>
+        <li><strong>Confiance.</strong> Si la distance ment sur le temps, la personne refait le travail ailleurs. L’outil n’a servi à rien.</li>
+        <li><strong>Environnement.</strong> Sur un Paris–Barcelone, le poste lourd est l’avion. Un badge sur l’hôtel ne change pas ce poste.</li>
+        <li><strong>Accès.</strong> Pour une partie des voyageurs, l’escalier n’est pas une préférence. Un budget ferme non plus : étudiant, famille, ayant droit d’un comité d’entreprise.</li>
+      </ul>
+      <h3>État de l’art, manques, pistes</h3>
+      <p>Les grands outils filtrent déjà. Booking propose un budget par nuit, une distance au centre ou à un monument, des filtres d’accessibilité et de quartier. Google Flights affiche une estimation d’émissions par vol, permet de trier et de ne garder que les vols moins émetteurs. Kayak filtre les hôtels par prix, équipements, quartier, et peut trier par distance. Les forfaits affichent parfois un prix de paquet.</p>
+      <p>Ce qui manque n’est pas « un filtre de plus ». C’est une unité de décision : le séjour, transport et hôtel ensemble, jugé sur des bornes que la personne a formulées. La proximité est encore surtout une distance ou un nom de quartier. Le centre est celui du site, pas le point qui compte pour ce voyage. Quand aucune offre ne passe, l’écran dit de modifier les filtres, sans dire lequel coûte le moins à lâcher. Le tri appelé « recommandé » peut mettre en avant une offre qui ne respecte pas le cadre.</p>
+      <p>Piste retenue : traiter les limites comme le sujet du service, et le catalogue comme ce qui reste une fois les limites appliquées.</p>
+
+      <h2 id="recueil">2. Recueillir et comprendre</h2>
+      <p>Le document de méthode demande des entretiens, des sondages, du terrain. Ce dossier ne les fabrique pas. Il s’appuie sur trois matériaux, et il dit leur limite.</p>
+      <ul>
+        <li>Les irritants publics du secteur : prix difficile à recomposer, options ajoutées, émissions affichées sur le vol mais pas sur le séjour. La DGCCRF surveille les pratiques trompeuses et les options précochées, interdites par l’article L. 121-17 du code de la consommation.</li>
+        <li>Le fonctionnement observable des outils cités plus haut.</li>
+        <li>Des scénarios joués sur nos maquettes, décrits en partie 7. Ce sont des tests de conception, pas des tests utilisateurs avec un panel.</li>
+      </ul>
+      <h3>Deux personas de travail</h3>
+      <p><strong>Léa</strong>, la vingtaine, part quatre nuits à deux. Elle a un maximum en tête pour tout le séjour. Elle dit « près du centre » parce que les sites parlent ainsi, puis elle ouvre un plan de métro. Le prix par nuit la rassure à tort.</p>
+      <p><strong>Karim</strong> voyage avec un parent. Une chambre accessible est non négociable. Le point qui compte n’est pas la place principale : c’est la plage, ou l’adresse de la famille. Un hôtel « à 0,4 km » avec un escalier raide est une fausse bonne nouvelle.</p>
+      <h3>Carte d’empathie — hypothèse Léa</h3>
+      <div class="map">
+        <article>
+          <h3>Elle voit</h3>
+          <p>Des listes interminables, un prix par nuit, une distance, un bandeau de rareté, un autre onglet pour le vol.</p>
+        </article>
+        <article>
+          <h3>Elle entend</h3>
+          <p>« Prends le moins cher et on verra. » « C’est à deux kilomètres, c’est bien. » Des avis qui ne parlent pas du trajet du matin.</p>
+        </article>
+        <article>
+          <h3>Elle dit</h3>
+          <p>« Je veux être à côté. » « On a un budget. » Elle dit rarement « 30 minutes de métro jusqu’à cette place ».</p>
+        </article>
+        <article class="wide">
+          <h3>Elle fait</h3>
+          <p>Elle filtre, elle additionne de tête, elle vérifie l’itinéraire sur une carte, elle recommence quand le total dépasse. Le travail utile est fait en dehors de l’outil de réservation.</p>
+        </article>
+        <article>
+          <h3>Elle pense</h3>
+          <p>Souhait : décider vite sans honte du budget. Peur : l’hôtel pas cher qui mange une heure de transport. Obstacle : les sites ne parlent pas sa phrase.</p>
+        </article>
+      </div>
+      <h3>Guide d’entretien, à passer</h3>
+      <ol>
+        <li>La dernière fois que vous avez réservé un transport et un hôtel, où vous êtes-vous arrêté, et pourquoi ?</li>
+        <li>Quand vous dites « près du centre », c’est quoi, concrètement, et pour aller où ?</li>
+        <li>Vous tenez un budget total, ou un prix par nuit ?</li>
+        <li>Qu’est-ce que vous refusez de lâcher, même si l’offre est belle ?</li>
+        <li>Que faites-vous quand le site affiche zéro résultat ?</li>
+        <li>Le temps en transports, vous le vérifiez où, et à quel moment ?</li>
+      </ol>
+      <p>Six personnes aux situations différentes suffiraient à confirmer ou à casser les personas. Tant que ce n’est pas fait, la maquette reste une hypothèse outillée, pas une preuve d’usage.</p>
+
+      <h2 id="cadre">3. Le cadre du projet</h2>
+      <table>
+        <thead><tr><th></th><th>Réponse</th></tr></thead>
+        <tbody>
+          <tr><td>Quoi</td><td>Un outil qui ne montre que des couples transport + hôtel respectant les bornes posées par la personne.</td></tr>
+          <tr><td>Qui</td><td>D’abord des particuliers au budget ferme. Ensuite des comités d’entreprise et des entreprises dont la politique voyage est déjà un jeu de plafonds.</td></tr>
+          <tr><td>Où</td><td>Web, lisible sur téléphone. Scénario de maquette : Paris → Barcelone. Le principe vaut ailleurs ; les données de transport, non, pas encore.</td></tr>
+          <tr><td>Quand</td><td>Au moment de décider, pas au moment de rêver une destination sans contrainte. Dates du scénario : 12–16 avril, 4 nuits, 2 adultes.</td></tr>
+          <tr><td>Comment</td><td>Une phrase-cadre, puis une liste. Si la liste est vide, le plus petit écart sur une seule borne.</td></tr>
+          <tr><td>Combien</td><td>Le budget est celui de la personne, pas le nôtre. Pour le service : voir la partie 8. Hypothèse de revenu, environ 35 € nets par séjour abouti.</td></tr>
+          <tr><td>Pourquoi</td><td>Parce que les outils actuels optimisent la consultation du catalogue. La personne, elle, optimise la tenue d’un cadre.</td></tr>
+        </tbody>
+      </table>
+      <h3>Utilisateurs, canaux, parties prenantes</h3>
+      <p>Utilisateurs directs : la personne qui part, parfois celle qui paie pour elle (parent, comité d’entreprise). Canaux : le site, puis le relais des employeurs et des CE si le volet B2B démarre. Parties prenantes : voyageurs, hôtels, transporteurs, comparateurs dont on dépend en affiliation, DGCCRF sur la loyauté de l’information, et les habitants des quartiers très fréquentés, qui ne sont pas utilisateurs mais subissent le déplacement touristique.</p>
+      <h3>Contraintes du projet</h3>
+      <ul>
+        <li>Temps du séminaire : trois jours. D’où une maquette sur un scénario, pas une intégration d’API.</li>
+        <li>Compétences à réunir ensuite : design d’interaction, données d’itinéraire, droit de la consommation, facteur d’émission.</li>
+        <li>Ressource rare : un temps de trajet honnête. Sans lui, la promesse tombe.</li>
+      </ul>
+      <h3>Nom, marque, valeurs</h3>
+      <p><strong>BORNE.</strong> La limite qu’on pose, et le repère qu’on ne déplace pas en douce. Ton : vouvoiement, phrases complètes, pas de rareté inventée. Valeurs : une limite n’est pas une honte ; le chiffre a une méthode ; on ne gagne pas à faire lâcher une borne.</p>
+      <h3>Social et environnemental, dans le produit</h3>
+      <ul>
+        <li>Le temps est celui des transports en commun, bagage cabine, pas celui d’un taxi. Le « près du centre » ne doit pas être réservé à qui paie une course.</li>
+        <li>L’accessibilité est une borne dure. Quand elle est cochée, l’interface ne propose pas de la retirer pour faire apparaître un séjour.</li>
+        <li>Le carbone se coche comme un plafond. Dans le scénario, un vol direct pèse 795 kg CO₂e pour deux, aller-retour et quatre nuits. Le train pèse 75 kg. À 200 kg, il ne reste que le train, et les vols sont écartés avec la raison écrite.</li>
+        <li>La pression touristique est nommée (Barri Gòtic, Barceloneta : très forte ; Poblenou : plus faible). La personne peut masquer les quartiers à pression très forte. Ce n’est pas une note morale à sa place.</li>
+      </ul>
+      <h3>Droit</h3>
+      <p>Deux régimes ne doivent pas être mélangés. Un comparateur qui renvoie vers des contrats séparés informe sur le prix total de chaque offre, frais compris, et dit comment il est rémunéré (code de la consommation, informations dues par les comparateurs). Un professionnel qui vend vol et hôtel comme un seul contrat, à un prix tout compris, devient responsable de l’exécution du forfait (directive 2015/2302, article L. 211-16 du code du tourisme). Les options payantes précochées sont illicites.</p>
+      <p>Conséquence de conception : en phase 1, BORNE est un comparateur. Le bouton réserver de la maquette dit qu’aucun paiement n’existe, et que le service réel ouvrirait le transport puis l’hôtel, séparément, au prix déjà affiché. Passer au forfait demanderait la garantie financière et la responsabilité d’organisateur. On ne le fait pas « pour simplifier le clic ».</p>
+
+      <h2 id="orga">4. Organiser</h2>
+      <p>Méthode retenue : itérative, parce que le design avance par hypothèses vraisemblables, qu’on rend spécifiques, qu’on regarde, qu’on corrige. Un cycle en V supposerait le besoin fermé avant toute forme. Ici la forme sert à comprendre le besoin : la v1 a montré que « près du centre » en kilomètres ne répond pas au sujet.</p>
+      <p>Rôles, sans distribuer des prénoms fictifs : garder le besoin (ce qu’on refuse d’ajouter comme filtre gadget), tenir la maquette, tenir les chiffres et le droit, tenir le récit oral. Compétences : interaction, données de transport, consommation, carbone.</p>
+      <p>Sur trois jours : le premier pour le besoin, l’état de l’art et le cadre ; le deuxième pour la v1, les scénarios, la v2 ; le troisième pour le modèle, le dossier et les dix minutes. Après le séminaire, l’entretien guide, puis un seul trajet réel branché sur des horaires ouverts, avant toute généralisation.</p>
+
+      <h2 id="concurrence">5. Environnement et concurrence</h2>
+      <table>
+        <thead><tr><th></th><th>Ce qu’ils font bien</th><th>Ce qu’ils ne font pas</th></tr></thead>
+        <tbody>
+          <tr><td>Booking</td><td>Distance, budget par nuit, accessibilité, quartiers.</td><td>Le séjour vol + hôtel comme une seule borne de temps et de total.</td></tr>
+          <tr><td>Google Flights</td><td>Émissions du vol, tri, filtre « moins d’émissions ».</td><td>L’hôtel, les minutes jusqu’au point choisi.</td></tr>
+          <tr><td>Kayak</td><td>Beaucoup de filtres hôtel, distance, CO₂ plutôt côté vols.</td><td>Un cadre unique, un écart minimal quand la liste est vide.</td></tr>
+          <tr><td>Forfaits</td><td>Un prix de paquet.</td><td>Le temps de transport public comme borne, et un tri qui n’est pas une vitrine.</td></tr>
+        </tbody>
+      </table>
+      <p>Opportunité : être le plus explicite sur un geste que les autres dispersent. Pas « plus de filtres ». Une phrase, et rien en dehors, sauf la raison d’être dehors.</p>
+
+      <h2 id="solution">6. La solution</h2>
+      <p>Phrase d’innovation : <strong>on pose les bornes du séjour ; on ne voit ensuite que les couples transport et hôtel qui les respectent toutes ; s’il n’y en a aucun, on montre le plus petit écart, une borne à la fois, sans proposer d’abandonner l’accessibilité.</strong></p>
+      <h3>Des idées au concept</h3>
+      <ul>
+        <li>Idées premières, lieux communs : encore des filtres, un score unique, un cercle de 30 minutes sur une carte, une feuille verte.</li>
+        <li>Pistes originales : le total tout compris, les minutes plutôt que les kilomètres, le point choisi par la personne.</li>
+        <li>Abandonnées après examen : le score unique, qui cache quelle borne est tenue ; le cercle sur la carte, qui fait croire que le temps est un rayon ; le tri sponsorisé.</li>
+        <li>Concept retenu : la forme fermée du cadre. Dedans, les séjours. Dehors, la raison. La borne est incluse : 900 € et 30 minutes comptent encore.</li>
+      </ul>
+      <p>Le cercle a été écarté pour une raison précise, visible dans le scénario. Hotel Sants Estació est à 3,2 km de Plaça de Catalunya et à 14 minutes de métro. Sant Antoni 41 est à 1,5 km et à 31 minutes. Un disque autour de la place aurait gardé le mauvais hôtel. C’est le même genre d’évidence trompeuse que le cours montre avec la forme : on reconnaît un site de réservation, donc on croit que « distance au centre » veut dire « j’y serai vite ».</p>
+      <h3>Trois offres</h3>
+      <p><strong>Optimale.</strong> Toutes les bornes sont tenues. Tri par prix total, par temps, ou par marge. Dans le scénario de départ — 900 €, 30 minutes de Plaça de Catalunya, sans option en plus — six séjours restent, de 656 € (vol avec escale) à 900 €. La borne « trajet direct » retire l’escale et ramène à cinq séjours, de 728 € à 900 €.</p>
+      <p><strong>Alternative.</strong> Rien ne tient. À 700 € et 30 minutes, la liste est vide. Le plus petit écart est de monter le budget à 728 € : Hotel Sants en vol, 14 minutes. L’écart suivant est d’accepter 34 minutes : Poblenou 88, 622 €, pression touristique plus faible. On ne propose pas les deux en même temps comme un paquet flou. Une borne, chiffrée, et un bouton pour l’appliquer.</p>
+      <p><strong>Rêvée.</strong> Si l’argent et l’escalier n’existaient pas, l’Hostal del Call est à 8 minutes de la place. Il reste hors cadre tant que le budget ou l’accessibilité ne le permet pas. Le rêve n’est pas une offre mise en avant pour faire monter le panier.</p>
+      <h3>Ce que la maquette v2 rend explicite</h3>
+      <p>Scénario fixé, pour être spécifique : 2 adultes, Paris, Barcelone, 12–16 avril, 4 nuits. Vols type au départ d’Orly, train type au départ de Gare de Lyon. Le temps affiché n’est pas la durée du voyage : c’est le trajet hôtel → point choisi, en transports en commun. Le point se choisit : Plaça de Catalunya, la Barceloneta, la Sagrada Família.</p>
+      <p>Chaque carte dans le cadre montre le total, l’addition, les minutes, la marge et deux jauges (budget consommé, temps consommé). Ouvrir le séjour déroule le trajet de Paris jusqu’au point choisi, ligne de prix par ligne de prix. Tenir le séjour ouvre un reçu : chaque borne, sa marge, et la mention qu’aucun paiement n’est envoyé. Une offre hors cadre s’ouvre pour expliquer pourquoi, et le reçu refuse de se fabriquer.</p>
+      <h3>Méthode des chiffres</h3>
+      <p>Distance retenue pour l’exercice : 830 km. Facteur vol : 0,225 kg CO₂e par passager-kilomètre, ordre de grandeur publié pour un avion de 101 à 220 sièges sur 500 à 1 000 km, traînées incluses. Le facteur agrégé « court-courrier avec traînées » souvent cité à partir de la Base Empreinte est 0,258. Les deux disent la même chose pour la décision : le vol pèse plusieurs centaines de kilos, pas une feuille. Calcul utilisé : 830 × 2 × 0,225 × 2 passagers = 747 kg, plus 48 kg d’hébergement (12 kg par nuit et par chambre × 4, ordre de grandeur figé pour ne pas inventer un écart entre hôtels), soit 795 kg. Tous les vols directs du scénario partagent ce nombre : sans le type d’appareil, distinguer les compagnies serait trompeur.</p>
+      <p>Train : 0,008 kg par passager-kilomètre, hypothèse prudente sur un mix France–Espagne, soit 27 kg + 48 kg = 75 kg. Ce n’est pas une fiche ADEME recopiée. C’est assez bas, et assez assumé, pour que le plafond de 200 kg ne laisse passer que le train.</p>
+
+      <h2 id="test">7. Tester et améliorer</h2>
+      <p>La v1 parle comme un site que l’on reconnaît : prix maximum de la nuit, prix maximum du vol, distance maximum du « centre-ville » en kilomètres, case « voyage vert », tri « Recommandé ». Elle ne connaît ni le total, ni les minutes, ni le point choisi par la personne.</p>
+      <h3>Scénarios joués</h3>
+      <p><strong>V1, liste de départ.</strong> Huit offres. Marina 34 est en premier, marquée « recommandé · mis en avant », avec « Plus que 2 chambres à ce prix ». Le prix affiché est un prix par nuit, plus « vol dès … ». Le total de Marina dans le scénario est 932 €. On ne le voit pas.</p>
+      <p><strong>V1, « Je veux être près : 2 km ».</strong> Il reste quatre hébergements. Marina reste en tête. Sant Antoni 41 reste : 1,5 km, et 31 minutes de Plaça de Catalunya. Hotel Sants Estació disparaît : 3,2 km, 14 minutes, 728 € tout compris. Le filtre qui semblait répondre au sujet écarte le séjour dans les 30 minutes et garde celui qui les dépasse d’une minute.</p>
+      <p><strong>V1, distance trop serrée (0,2 km).</strong> Le message est : « Aucun résultat. Modifiez vos filtres. » Il ne dit pas quelle borne bouger, ni de combien.</p>
+      <p><strong>V2, cas du sujet.</strong> 900 €, 30 minutes, Plaça de Catalunya, 2 adultes, sans soute ni petit-déjeuner. Six séjours, dont un vol avec escale à 656 €. En cochant « trajet direct », il en reste cinq : Sants en vol 728 € / 14 min, Casa Granados 780 € / 16 min, Hostal del Call 832 € / 8 min (escalier indiqué), Hotel del Sol 840 € / 22 min, Sants en train 900 € / 12 min / 75 kg. La borne est incluse : le train à 900 € reste. Les autres options (annulation, arrivée, soute, petit-déjeuner, nombre de voyageurs) entrent dans le total avant la liste.</p>
+      <p><strong>V2, budget à 700 €.</strong> Aucun séjour. Le plus petit écart propose 728 €. L’autre propose 34 minutes et Poblenou, moins cher, pression plus faible. Appliquer 728 € fait entrer un seul séjour, marge 0 €. Ouvrir ce séjour montre Orly, l’horaire type, l’addition 240 + 480 + 8, puis le reçu « Le cadre a tenu ». Rien n’est payé.</p>
+      <p><strong>V2, le point qui compte est la plage.</strong> Six séjours. Poblenou entre (26 min). Gràcia sort (40 min). Sants en vol est à exactement 30 minutes : il reste. Marina, à 6 minutes de la plage, sort quand même : 932 €.</p>
+      <p><strong>V2, plafond 200 kg.</strong> Un séjour : le train, 75 kg, 900 €, 12 minutes. Les vols à 795 kg sont hors cadre, avec le dépassement écrit. Même hôtel Sants, deux moyens d’arriver : le vol est moins cher et ne passe pas la borne carbone ; le train la passe.</p>
+      <p><strong>V2, chambre accessible.</strong> Quatre séjours à 900 €. L’Hostal del Call, à 8 minutes, sort à cause de l’escalier, et la raison n’est écrite qu’une fois. À 400 € avec cette borne cochée, la liste est vide : le message dit que l’accessibilité ne se retire pas, et le plus petit écart proposé est 728 € pour un hôtel accessible, pas la suppression de la borne.</p>
+      <h3>Ce qui a changé de la v1 à la v2</h3>
+      <table>
+        <thead><tr><th>V1, observée</th><th>V2</th></tr></thead>
+        <tbody>
+          <tr><td>Prix de la nuit et prix du vol, séparés</td><td>Total, et l’addition qui le compose</td></tr>
+          <tr><td>Kilomètres jusqu’à un centre fixe</td><td>Minutes jusqu’au point choisi</td></tr>
+          <tr><td>Tri recommandé, offre mise en avant</td><td>Tri par prix, temps ou marge</td></tr>
+          <tr><td>« Voyage vert » sur le train seulement, comme un badge</td><td>Plafond en kilogrammes, ou simple affichage</td></tr>
+          <tr><td>Zéro résultat sans issue</td><td>Plus petit écart, une borne à la fois</td></tr>
+          <tr><td>Rareté « plus que 2 chambres »</td><td>Retirée</td></tr>
+        </tbody>
+      </table>
+      <p>La v2 a aussi été reprise après un défaut trouvé en la parcourant : ouvrir un scénario par l’adresse (<code>?preset=carbone</code>) cassait l’affichage, parce que le réglage partait avant que la page soit prête. Corrigé, puis rejoué. Un autre défaut : la raison « escalier » était écrite deux fois sur les cartes hors cadre. Elle ne l’est plus qu’une.</p>
+      <h3>Communication</h3>
+      <p>Le nom et la phrase tiennent sur une planche. L’oral dure dix minutes, notes au clavier avec la touche N. La démo tient en quatre gestes, qui sont les quatre scénarios ci-dessus. On ne fait pas visiter l’interface.</p>
+
+      <h2 id="clients">8. Clients et modèle</h2>
+      <p><strong>B2C.</strong> Particuliers qui partent avec un maximum et des refus clairs. Ils ne paient pas l’outil. Le service se rémunère comme un comparateur : affiliation, surtout côté hôtel, dite sur le site. Hypothèse de travail, à vérifier auprès des programmes réels : de l’ordre de 35 € nets par séjour abouti, pour un panier autour de 900 €. Ce n’est pas un taux pris sur le carbone, ni une prime si la personne dépasse son budget.</p>
+      <p><strong>B2B.</strong> Un comité d’entreprise ou un travel manager a déjà des bornes : plafond, classe économique, parfois proximité d’une gare. Le même moteur sert de traduction d’une politique. Là, le client paie l’usage, parce que la valeur est la conformité, pas la publicité.</p>
+      <p><strong>Ce qui rend le modèle tenable, au-delà du chiffre.</strong> Le tri dans le cadre n’est pas à vendre. Un hôtel peut payer une fiche plus claire ; il ne paie pas la première place. On ne revend pas le profil de contraintes. Le train peut gagner le plafond carbone sans que le modèle ait intérêt à le cacher. L’accessibilité n’est pas une option premium.</p>
+      <p><strong>Coûts et risque.</strong> Données de vols, calcul d’itinéraire à partir d’horaires ouverts, hébergement léger au début. Le danger classique d’un comparateur : beaucoup de recherches, peu de réservations, et des API payées à la requête. D’où l’idée de n’interroger le stock qu’une fois le cadre posé, et de mettre en cache. Second risque : afficher un temps comme une promesse. La maquette le formule comme une estimation de scénario. Un service réel devra montrer la source, l’heure de calcul et l’hypothèse (jour de semaine, bagage cabine).</p>
+      <p><strong>Pourquoi pas le forfait tout de suite.</strong> Le clic unique est agréable et juridiquement lourd. On le laisse pour une phase où la garantie et la responsabilité sont financées. D’ici là, deux paiements séparés, prix déjà complet, aucune case précochée.</p>
+
+      <h2 id="sources">Sources et pièces</h2>
+      <ul>
+        <li>Consigne de méthode : <em>De l’idée à la solution</em>, et barème du séminaire Design management 2026-2027, dans ce dossier de travail.</li>
+        <li>Directive (UE) 2015/2302 sur les voyages à forfait et les prestations de voyage liées.</li>
+        <li>Code du tourisme, article L. 211-16, responsabilité de plein droit sur le forfait.</li>
+        <li>Code de la consommation, article L. 121-17 (paiement supplémentaire et cases précochées) ; informations dues par les comparateurs, articles D. 111-7 et suivants.</li>
+        <li>Réponse ministérielle sur les pratiques dans la vente de voyages en ligne, Sénat, question n° 19784, réponse publiée le 30 décembre 2021.</li>
+        <li>Facteur d’émission aérien : ordre de grandeur Base Empreinte ADEME. Le facteur agrégé « avion passagers, court-courrier, avec traînées » est publié à 0,258 kg CO₂e par passager-kilomètre (présentation statistique du ministère, données ADEME). Le facteur plus fin utilisé ici, environ 0,225, correspond à l’ordre de grandeur 101–220 sièges, 500–1 000 km, traînées incluses.</li>
+        <li>Google Flights, aide « Check emissions on Google Flights » : tri et filtre sur les émissions du vol.</li>
+        <li>Kayak, aide à la recherche hôtels : filtres de prix, d’équipements, de quartier, tri par distance.</li>
+        <li>Maquettes : <a href="maquette/v1.html">v1</a>, <a href="maquette/v2.html">v2</a>. Données du scénario : <a href="maquette/data.js">maquette/data.js</a>. Oral : <a href="presentation.html">presentation.html</a>.</li>
+      </ul>
+      <p>Ouvrir <a href="index.html">l’accueil</a> suffit pour retrouver les quatre pièces.</p>
+    </main>
+  </div>
+</body>
+</html>

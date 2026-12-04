@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BORNE — le séjour qui tient</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper: #f3efe6; --ink: #1c1914; --muted: #5c564c; --green: #143f38; --white: #fbfaf6; --out: #6e2e26; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Outfit, "Segoe UI", sans-serif; font-size: 18px; line-height: 1.45; }
+    a { color: var(--green); }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+    .top, .wrap { width: min(1040px, calc(100% - 32px)); margin: 0 auto; }
+    .top { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 22px 0; }
+    .logo { font-family: Fraunces, Georgia, serif; letter-spacing: .12em; font-weight: 640; text-decoration: none; color: var(--ink); }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 15px; }
+    h1 { font-family: Fraunces, Georgia, serif; font-weight: 520; font-size: clamp(46px, 8vw, 78px); line-height: .98; letter-spacing: -.035em; margin: 10px 0 16px; max-width: 12ch; }
+    .lead { max-width: 38rem; color: var(--muted); font-size: 20px; }
+    .cta { display: inline-block; margin: 8px 0 28px; background: var(--green); color: var(--paper); text-decoration: none; padding: 14px 18px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 28px; padding: 0; list-style: none; }
+    .steps li { background: var(--white); border-top: 3px solid var(--green); padding: 14px; }
+    .steps strong { display: block; font-family: Fraunces, Georgia, serif; font-size: 22px; font-weight: 520; margin-bottom: 6px; }
+    .split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; align-items: start; margin-bottom: 36px; }
+    .ticket { background: var(--white); border: 3px solid var(--green); padding: 16px; }
+    .ticket p { margin: 0 0 8px; }
+    .kicker { letter-spacing: .08em; text-transform: uppercase; font-size: 12px; color: var(--green); }
+    .price { font-family: Fraunces, Georgia, serif; font-size: 42px; margin: 8px 0; letter-spacing: -.03em; }
+    .refus { display: grid; gap: 8px; }
+    .refus article { padding: 12px 0; border-top: 1px solid rgba(28,25,20,.15); }
+    .refus h2 { font-family: Fraunces, Georgia, serif; font-size: 22px; font-weight: 520; margin: 0 0 4px; }
+    .refus p { margin: 0; color: var(--muted); }
+    footer { border-top: 1px solid rgba(28,25,20,.15); padding: 18px 0 40px; display: flex; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .steps, .split { grid-template-columns: 1fr; }
+      .top { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">BORNE</a>
+    <nav>
+      <a href="maquette/v2.html?preset=sujet">Le cadre</a>
+      <a href="dossier.html">Dossier</a>
+      <a href="presentation.html">Oral</a>
+      <a href="maquette/v1.html">Avant test</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <p class="kicker">Hôtel et transport, tenus ensemble</p>
+    <h1>Le séjour qui tient.</h1>
+    <p class="lead">Vous posez ce que vous ne négociez pas : un budget tout compris, des minutes de transport en commun jusqu’au point qui compte, et, si vous le décidez, un plafond carbone ou une chambre sans escalier. Ensuite, seulement les séjours qui tiennent. Jusqu’au reçu.</p>
+    <a class="cta" href="maquette/v2.html?preset=sujet">Poser le cadre</a>
+    <ol class="steps">
+      <li><strong>1. Le cadre</strong> Une phrase. 900&nbsp;€ maximum. 30&nbsp;minutes. Le point, c’est vous qui le nommez.</li>
+      <li><strong>2. Le dedans</strong> Vol ou train, plus l’hôtel, plus le trajet jusqu’à la porte. Rien d’autre dans la liste.</li>
+      <li><strong>3. Les voyageurs, puis le reçu</strong> Identité, deux paiements séparés, assurance décochée. Chaque borne est redite. Rien n’est payé.</li>
+    </ol>
+    <div class="split">
+      <article class="ticket">
+        <p class="kicker">Dans le cadre de départ · Barcelone, 12–16 avril</p>
+        <h2 style="font-family:Fraunces,Georgia,serif;font-weight:520;font-size:32px;margin:0;">Hotel Sants Estació</h2>
+        <p>Vol direct · Vueling · 14&nbsp;min de Plaça de Catalunya</p>
+        <p class="price">728&nbsp;€</p>
+        <p>240 + 480 + 8. Marge 172&nbsp;€ et 16&nbsp;min sur un cadre à 900&nbsp;€ et 30&nbsp;min.</p>
+        <p><a href="maquette/sejour.html?id=sants-vol&preset=sujet">Ouvrir ce séjour jusqu’au reçu</a></p>
+      </article>
+      <div class="refus">
+        <article>
+          <h2>Pas des kilomètres</h2>
+          <p>Sants est à 3,2&nbsp;km et à 14&nbsp;minutes. Sant Antoni est à 1,5&nbsp;km et à 31&nbsp;minutes. Le cadre garde le premier.</p>
+        </article>
+        <article>
+          <h2>Pas un prix à la nuit</h2>
+          <p>Le total est le vol ou le train, les quatre nuits, et le trajet en transport public depuis le terminal. Le petit-déjeuner absent est dit absent.</p>
+        </article>
+        <article>
+          <h2>Pas une offre rêvée devant</h2>
+          <p>Le plus près peut être hors cadre. Il est nommé. Il ne passe pas devant un séjour qui tient.</p>
+        </article>
+      </div>
+    </div>
+    <footer>
+      <a href="dossier.html">Dossier de la démarche</a>
+      <a href="pitch.html">Pitch MVP, 3 minutes</a>
+      <a href="presentation.html">Oral, 10 minutes</a>
+      <a href="maquette/v1.html">Maquette d’avant test</a>
+    </footer>
+  </main>
+</body>
+</html>

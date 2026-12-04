@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BORNE — le séjour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper: #f3efe6; --ink: #1c1914; --muted: #5c564c; --green: #143f38; --white: #fbfaf6; --out: #6e2e26; --out-bg: #f6e7e2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Outfit, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.45; }
+    a { color: var(--green); }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+    .top { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 18px 28px; border-bottom: 1px solid rgba(28,25,20,.15); }
+    .logo { font-family: Fraunces, Georgia, serif; font-weight: 640; letter-spacing: .08em; text-decoration: none; color: var(--ink); }
+    .top nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    .here { font-weight: 600; color: var(--ink); }
+    main { width: min(880px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0 72px; }
+    .kicker { margin: 0 0 8px; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; color: var(--muted); }
+    h1 { font-family: Fraunces, Georgia, serif; font-weight: 520; font-size: clamp(36px, 6vw, 58px); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 8px; }
+    h2 { font-family: Fraunces, Georgia, serif; font-weight: 520; font-size: 28px; margin: 0 0 10px; }
+    .mode { margin: 0 0 18px; color: var(--green); letter-spacing: .06em; text-transform: uppercase; font-size: 13px; }
+    .panel { background: var(--white); border: 3px solid var(--green); padding: 18px 18px 8px; margin: 0 0 18px; }
+    .out { border-color: var(--out); background: var(--out-bg); }
+    .row { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; padding: 10px 0; border-top: 1px solid rgba(28,25,20,.12); }
+    .row span { color: var(--muted); }
+    .path { list-style: none; margin: 0; padding: 0; }
+    .path li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 0 0 16px; }
+    .path b { display: block; font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 520; }
+    .n { width: 28px; height: 28px; border: 2px solid var(--green); border-radius: 50%; display: grid; place-items: center; font-size: 13px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .go, button { font: inherit; background: var(--green); color: var(--paper); text-decoration: none; border: 0; padding: 12px 16px; cursor: pointer; }
+    .second { background: transparent; color: var(--ink); border: 1px solid rgba(28,25,20,.35); }
+    .note { color: var(--muted); max-width: 62ch; }
+    @media (max-width: 720px) { .top { flex-direction: column; align-items: flex-start; padding: 14px; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../index.html">BORNE</a>
+    <nav>
+      <a href="../index.html">Accueil</a>
+      <a href="v2.html">Le cadre</a>
+      <span class="here">Le séjour</span>
+      <a href="../dossier.html">Dossier</a>
+    </nav>
+  </header>
+  <main id="page">
+    <p>Chargement du séjour.</p>
+  </main>
+  <script src="data.js"></script>
+  <script>
+    var params = new URLSearchParams(location.search);
+    var state = params.get("preset") === "sujet" ? BORNE.defaultState() : (BORNE.loadState() || BORNE.defaultState());
+    if (params.get("preset") === "sujet") BORNE.saveState(state);
+    var stay = BORNE.byId(params.get("id"));
+    var page = document.getElementById("page");
+
+    function euro(n) { return n + "\u00a0€"; }
+    function modeLabel(p) {
+      if (p.mode === "train") return "Train direct · " + p.carrier;
+      if (p.stops > 0) return "Vol · " + p.stops + " escale · " + p.carrier;
+      return "Vol direct · " + p.carrier;
+    }
+    function reasonText(p, reason) {
+      if (reason.key === "budget") return "Dépasse le budget de " + reason.overflow + "\u00a0€.";
+      if (reason.key === "time") return reason.overflow + "\u00a0min au-delà de la borne (" + p.times[state.point] + "\u00a0min).";
+      if (reason.key === "carbon") return BORNE.co2(p, state) + "\u00a0kg, au-dessus du plafond de " + state.carbon + "\u00a0kg.";
+      if (reason.key === "access") return p.accessNote || "Pas de chambre accessible.";
+      if (reason.key === "pressure") return "Quartier à pression touristique très forte.";
+      if (reason.key === "stops") return "Ce vol a une escale.";
+      if (reason.key === "flexible") return "Cet hôtel n’est pas annulable.";
+      if (reason.key === "arrive") return "Arrivée à " + p.arriveHour + " h, après " + state.arriveBy + " h.";
+      if (reason.key === "dates") return "Les prix existent seulement pour le 12–16 avril 2027.";
+      return "";
+    }
+
+    if (!stay) {
+      page.innerHTML = '<h1>Ce séjour n’est pas dans le scénario.</h1><p><a href="v2.html">Revenir au cadre</a></p>';
+    } else {
+      var point = BORNE.pointById(state.point);
+      var q = BORNE.quote(stay, state);
+      var total = q.total;
+      var minutes = stay.times[state.point];
+      var broken = BORNE.fails(stay, state);
+      var held = broken.length === 0;
+      var html = '<p class="kicker">' + (held ? "Dans le cadre · fiche" : "Hors cadre") + " · voyageurs · reçu</p>";
+      html += "<h1>" + stay.lodging + "</h1>";
+      html += '<p class="mode">' + modeLabel(stay) + " · " + stay.area + "</p>";
+      html += '<section class="panel' + (held ? "" : " out") + '">';
+      html += "<h2>" + (held ? "Chaque borne, tenue" : "Ce qui casse le cadre") + "</h2>";
+      if (!held) {
+        html += "<p>" + broken.map(function (r) { return reasonText(stay, r); }).join(" ") + "</p>";
+        html += "<p>Ce séjour ne se tient pas. Il ne passe pas devant ceux qui respectent le cadre.</p>";
+      }
+      html += '<p class="row"><span>Budget tout compris</span><strong>' + euro(total) + " sur " + euro(state.budget) + "</strong></p>";
+      html += '<p class="row"><span>Temps jusqu’à ' + point.short + "</span><strong>" + minutes + " min sur " + state.maxMin + " min</strong></p>";
+      html += '<p class="row"><span>CO₂e, ' + q.people + (q.people > 1 ? " personnes" : " personne") + "</span><strong>" + BORNE.co2(stay, state) + " kg" + (state.carbonOn ? " sur " + state.carbon + " kg" : " · affiché, pas une borne") + "</strong></p>";
+      html += '<p class="row"><span>Chambres</span><strong>' + q.rooms + " · " + (stay.access ? "accessible, sans escalier" : (stay.accessNote || "sans chambre accessible")) + "</strong></p>";
+      html += '<p class="row"><span>Pression touristique</span><strong>' + stay.pressure + (state.calm ? " · les quartiers très forts sont masqués" : "") + "</strong></p>";
+      html += "</section>";
+      var carbon = BORNE.co2Parts(stay, state);
+      var twins = BORNE.packages.filter(function (item) {
+        return item.lodging === stay.lodging && item.id !== stay.id;
+      });
+      html += "<h2>Empreinte carbone</h2>";
+      html += '<section class="panel">';
+      html += '<p class="row"><span>Transport, aller-retour</span><strong>' + carbon.transport + " kg CO₂e</strong></p>";
+      html += '<p class="row"><span>Hébergement, ' + carbon.rooms + " chambre" + (carbon.rooms > 1 ? "s" : "") + "</span><strong>" + carbon.lodging + " kg CO₂e</strong></p>";
+      html += '<p class="row"><span>Total du séjour</span><strong>' + carbon.total + " kg CO₂e</strong></p>";
+      html += "<p>830 km × 2 sens. Vol direct : 0,225 kg par passager-kilomètre, traînées incluses, soit 747 kg pour 2 personnes. L’hébergement est fixé à 12 kg par nuit et par chambre. " + (stay.stops ? "Cette offre a une escale : le transport est majoré de 18 %." : (stay.mode === "train" ? "Le train utilise 0,008 kg par passager-kilomètre, hypothèse mix France–Espagne." : "Vol direct, sans majoration d’escale.")) + "</p>";
+      if (twins.length) {
+        html += "<p>Même hôtel, autre moyen d’arriver :</p>";
+        twins.forEach(function (item) {
+          var other = BORNE.co2Parts(item, state);
+          var holds = BORNE.fails(item, state).length === 0;
+          html += '<p class="row"><span>' + (item.mode === "train" ? "Train" : (item.stops ? "Vol avec escale" : "Vol direct")) + " · " + other.total + " kg</span><strong>" + (holds ? '<a href="sejour.html?id=' + encodeURIComponent(item.id) + '">Voir</a>' : "hors cadre") + "</strong></p>";
+        });
+      }
+      html += "</section>";
+
+      html += "<h2>Le trajet, de bout en bout</h2>";
+      html += '<ol class="path">';
+      html += '<li><span class="n">1</span><div><b>Paris</b>' + stay.from + "<br>" + stay.when + "</div></li>";
+      html += '<li><span class="n">2</span><div><b>Arrivée</b>' + stay.to + "</div></li>";
+      html += '<li><span class="n">3</span><div><b>Jusqu’à l’hôtel</b>' + stay.transferMin + " min en transport public · " + euro(q.transfer) + ". Ce montant est dans le total.</div></li>";
+      html += '<li><span class="n">4</span><div><b>Chaque jour, vers ' + point.short + "</b>" + minutes + " min · " + stay.link + ". Ce n’est pas la durée du voyage depuis Paris.</div></li>";
+      html += '<li><span class="n">5</span><div><b>Retour</b>Inclus dans l’horaire ci-dessus. Même total, mêmes bornes.</div></li>';
+      html += "</ol>";
+
+      html += "<h2>Le prix, ligne à ligne</h2>";
+      html += '<section class="panel">';
+      html += '<p class="row"><span>' + (stay.mode === "train" ? "Train" : "Vol") + ", " + q.adults + " adulte" + (q.adults > 1 ? "s" : "") + (q.children ? " et " + q.children + " enfant" + (q.children > 1 ? "s" : "") : "") + "</span><strong>" + euro(q.transport) + "</strong></p>";
+      html += '<p class="row"><span>Hôtel, 4 nuits, ' + q.rooms + " chambre" + (q.rooms > 1 ? "s" : "") + "</span><strong>" + euro(q.lodging) + "</strong></p>";
+      html += '<p class="row"><span>Terminal → hôtel</span><strong>' + euro(q.transfer) + "</strong></p>";
+      if (q.bag) html += '<p class="row"><span>Bagage en soute</span><strong>' + euro(q.bag) + "</strong></p>";
+      if (q.breakfast) html += '<p class="row"><span>Petit-déjeuner, 4 nuits</span><strong>' + euro(q.breakfast) + "</strong></p>";
+      html += '<p class="row"><span>Total</span><strong>' + euro(total) + "</strong></p>";
+      html += "<p>Une cabine par personne est incluse. " + (state.bag ? "La soute est dans le total." : "La soute n’est pas prise : elle n’apparaîtra pas après.") + "</p>";
+      html += "<p>" + stay.cancel + ".</p>";
+      html += "<p>" + (state.breakfast ? "Le petit-déjeuner est dans le total, 12 € par personne et par nuit." : "Le petit-déjeuner n’est pas inclus. Il n’est pas ajouté après : le total ne le prétend pas.") + "</p>";
+      html += "<p>À " + stay.km.toFixed(1).replace(".", ",") + " km de Plaça de Catalunya à vol d’oiseau. La borne utilisée est le temps, pas cette distance.</p>";
+      html += "</section>";
+
+      html += '<div class="actions">';
+      if (held) html += '<a class="go" href="voyageurs.html?id=' + encodeURIComponent(stay.id) + '">Renseigner les voyageurs</a>';
+      html += '<a class="go second" href="v2.html">Revenir au cadre</a>';
+      html += "</div>";
+      html += '<p class="note">Maquette. Les horaires et les minutes sont ceux du scénario Barcelone, 12–16 avril, 2 adultes.</p>';
+      page.innerHTML = html;
+      document.title = "BORNE — " + stay.lodging;
+    }
+  </script>
+</body>
+</html>

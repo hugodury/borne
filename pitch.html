@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BORNE — pitch MVP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper: #f3efe6; --ink: #1c1914; --muted: #5c564c; --green: #143f38; --white: #fbfaf6; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font-family: Outfit, "Segoe UI", sans-serif; }
+    .slide { display: none; min-height: 100%; padding: 28px 36px 108px; }
+    .slide.on { display: flex; flex-direction: column; }
+    .stage { display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items: center; flex: 1; }
+    .draw { background: var(--white); border: 3px solid var(--green); min-height: 280px; display: grid; place-items: center; padding: 16px; }
+    .draw svg { width: min(100%, 420px); height: auto; }
+    .kicker { letter-spacing: .12em; text-transform: uppercase; font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+    h1 { font-family: Fraunces, Georgia, serif; font-weight: 520; letter-spacing: -.03em; line-height: 1.05; font-size: clamp(36px, 5vw, 62px); margin: 0 0 16px; max-width: 16ch; }
+    .quote { font-family: Fraunces, Georgia, serif; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.2; max-width: 24ch; }
+    p, li { font-size: 21px; line-height: 1.35; }
+    ul { margin: 8px 0; padding-left: 1.1em; }
+    li { margin: 8px 0; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .two article { background: var(--white); border: 3px solid var(--green); padding: 16px; }
+    .two h2 { font-family: Fraunces, Georgia, serif; font-weight: 520; font-size: 28px; margin: 0 0 8px; }
+    .two p { font-size: 18px; margin: 0; }
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: var(--paper); border-top: 1px solid rgba(28,25,20,.15); }
+    .bar button { font: inherit; background: var(--green); color: var(--paper); border: 0; padding: 8px 14px; cursor: pointer; }
+    .notes { display: none; margin-top: auto; background: #efe6c9; padding: 12px 14px; max-width: 78ch; }
+    body.notes-on .notes { display: block; }
+    .notes strong { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+    .notes p { font-size: 16px; margin: 4px 0 0; }
+    a { color: var(--green); }
+    @media (max-width: 800px) {
+      .slide { padding: 20px 16px 120px; }
+      .stage, .two { grid-template-columns: 1fr; }
+      p, li { font-size: 18px; }
+      .draw { min-height: 200px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="slide on">
+    <div class="stage">
+      <div>
+        <p class="kicker">Le problème</p>
+        <h1>Près sur la carte, loin dans la vraie vie.</h1>
+        <p>Un hôtel à 1,5 km du centre peut demander 31 minutes de transport. Un autre, à 3,2 km, est à 14 minutes de métro. Les sites montrent les kilomètres. Le voyageur, lui, perd son temps.</p>
+      </div>
+      <div class="draw" aria-hidden="true">
+        <svg viewBox="0 0 420 280">
+          <circle cx="210" cy="150" r="18" fill="#143f38"/>
+          <text x="210" y="155" text-anchor="middle" fill="#f3efe6" font-size="11" font-family="Outfit, sans-serif">centre</text>
+          <circle cx="120" cy="70" r="46" fill="none" stroke="#6e2e26" stroke-width="3"/>
+          <text x="120" y="62" text-anchor="middle" fill="#6e2e26" font-size="16" font-family="Fraunces, Georgia, serif">1,5 km</text>
+          <text x="120" y="84" text-anchor="middle" fill="#6e2e26" font-size="14" font-family="Outfit, sans-serif">31 min</text>
+          <circle cx="310" cy="200" r="46" fill="none" stroke="#143f38" stroke-width="3"/>
+          <text x="310" y="192" text-anchor="middle" fill="#143f38" font-size="16" font-family="Fraunces, Georgia, serif">3,2 km</text>
+          <text x="310" y="214" text-anchor="middle" fill="#143f38" font-size="14" font-family="Outfit, sans-serif">14 min</text>
+          <path d="M188 138 L150 96" stroke="#6e2e26" stroke-width="2"/>
+          <path d="M226 162 L278 186" stroke="#143f38" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+    <div class="notes"><strong>0:00</strong><p>Montrer le dessin. L’hôtel le plus proche en kilomètres est le plus long en minutes. On réserve du temps, pas une distance.</p></div>
+  </section>
+
+  <section class="slide">
+    <div class="stage">
+      <div>
+        <p class="kicker">Le prix</p>
+        <h1>120 € la nuit. 901 € à la fin.</h1>
+        <p>La liste affiche le prix d’une nuit. Au paiement apparaissent le vol, le trajet jusqu’à l’hôtel, un petit-déjeuner déjà coché et des frais. Le voyageur découvre le vrai montant trop tard.</p>
+      </div>
+      <div class="draw" aria-hidden="true">
+        <svg viewBox="0 0 420 280">
+          <rect x="40" y="50" width="150" height="180" fill="#fbfaf6" stroke="#5c564c" stroke-width="2"/>
+          <text x="115" y="90" text-anchor="middle" fill="#5c564c" font-size="14" font-family="Outfit, sans-serif">Sur la liste</text>
+          <text x="115" y="140" text-anchor="middle" fill="#1c1914" font-size="28" font-family="Fraunces, Georgia, serif">120 €</text>
+          <text x="115" y="166" text-anchor="middle" fill="#5c564c" font-size="14" font-family="Outfit, sans-serif">la nuit</text>
+          <path d="M200 140 H250" stroke="#143f38" stroke-width="3"/>
+          <path d="M240 128 L258 140 L240 152" fill="none" stroke="#143f38" stroke-width="3"/>
+          <rect x="270" y="40" width="120" height="200" fill="#f6e7e2" stroke="#6e2e26" stroke-width="3"/>
+          <text x="330" y="78" text-anchor="middle" fill="#6e2e26" font-size="14" font-family="Outfit, sans-serif">Au paiement</text>
+          <text x="330" y="130" text-anchor="middle" fill="#6e2e26" font-size="28" font-family="Fraunces, Georgia, serif">901 €</text>
+          <text x="330" y="158" text-anchor="middle" fill="#6e2e26" font-size="13" font-family="Outfit, sans-serif">le séjour</text>
+        </svg>
+      </div>
+    </div>
+    <div class="notes"><strong>0:20</strong><p>Le deuxième problème : on ne voit pas le prix du séjour. On voit une nuit. Le reste arrive à la fin.</p></div>
+  </section>
+
+  <section class="slide">
+    <div class="stage">
+      <div>
+        <p class="kicker">Ce qu’est BORNE</p>
+        <h1>Le vol et l’hôtel, dans vos limites.</h1>
+        <p>Vous indiquez un budget maximum et le temps maximum pour rejoindre l’endroit qui vous importe. BORNE ne montre que les séjours qui respectent les deux. Le prix affiché est le prix du séjour.</p>
+      </div>
+      <div class="draw" aria-hidden="true">
+        <svg viewBox="0 0 420 280">
+          <rect x="36" y="28" width="250" height="224" fill="none" stroke="#143f38" stroke-width="4"/>
+          <text x="52" y="54" fill="#143f38" font-size="14" font-family="Outfit, sans-serif">Dans le cadre</text>
+          <rect x="56" y="72" width="200" height="64" fill="#e4eee9"/>
+          <text x="70" y="98" fill="#1c1914" font-size="16" font-family="Fraunces, Georgia, serif">728 € · 14 min</text>
+          <text x="70" y="120" fill="#143f38" font-size="13" font-family="Outfit, sans-serif">tenu</text>
+          <rect x="56" y="150" width="200" height="64" fill="#e4eee9"/>
+          <text x="70" y="176" fill="#1c1914" font-size="16" font-family="Fraunces, Georgia, serif">780 € · 16 min</text>
+          <text x="70" y="198" fill="#143f38" font-size="13" font-family="Outfit, sans-serif">tenu</text>
+          <rect x="300" y="100" width="100" height="70" fill="#f6e7e2" stroke="#6e2e26" stroke-width="2"/>
+          <text x="350" y="130" text-anchor="middle" fill="#6e2e26" font-size="13" font-family="Outfit, sans-serif">932 €</text>
+          <text x="350" y="150" text-anchor="middle" fill="#6e2e26" font-size="13" font-family="Outfit, sans-serif">hors cadre</text>
+        </svg>
+      </div>
+    </div>
+    <div class="notes"><strong>0:40</strong><p>BORNE réunit le vol et l’hôtel. Ce qui dépasse le budget ou le temps ne s’affiche pas comme un choix.</p></div>
+  </section>
+
+  <section class="slide">
+    <div class="stage">
+      <div>
+        <p class="kicker">Les trois limites</p>
+        <h1>Un budget. Un temps. Un lieu.</h1>
+        <p>Le budget est celui du séjour entier. Le temps est celui des transports en commun, une fois arrivé. Le lieu, c’est la personne qui le choisit : la plage, une place, ou une adresse.</p>
+      </div>
+      <div class="draw" aria-hidden="true">
+        <svg viewBox="0 0 420 280">
+          <rect x="40" y="40" width="100" height="180" fill="none" stroke="#143f38" stroke-width="3"/>
+          <text x="90" y="78" text-anchor="middle" fill="#143f38" font-size="14" font-family="Outfit, sans-serif">Budget</text>
+          <text x="90" y="120" text-anchor="middle" fill="#1c1914" font-size="26" font-family="Fraunces, Georgia, serif">900 €</text>
+          <text x="90" y="148" text-anchor="middle" fill="#5c564c" font-size="13" font-family="Outfit, sans-serif">maximum</text>
+          <rect x="160" y="40" width="100" height="180" fill="none" stroke="#143f38" stroke-width="3"/>
+          <text x="210" y="78" text-anchor="middle" fill="#143f38" font-size="14" font-family="Outfit, sans-serif">Temps</text>
+          <text x="210" y="120" text-anchor="middle" fill="#1c1914" font-size="26" font-family="Fraunces, Georgia, serif">30 min</text>
+          <text x="210" y="148" text-anchor="middle" fill="#5c564c" font-size="13" font-family="Outfit, sans-serif">maximum</text>
+          <rect x="280" y="40" width="100" height="180" fill="none" stroke="#143f38" stroke-width="3"/>
+          <text x="330" y="78" text-anchor="middle" fill="#143f38" font-size="14" font-family="Outfit, sans-serif">Lieu</text>
+          <circle cx="330" cy="124" r="16" fill="#143f38"/>
+          <text x="330" y="168" text-anchor="middle" fill="#5c564c" font-size="13" font-family="Outfit, sans-serif">la plage</text>
+        </svg>
+      </div>
+    </div>
+    <div class="notes"><strong>0:55</strong><p>Nommer les trois limites, lentement. Le lieu n’est pas « le centre » du site. C’est l’endroit qui compte pour cette personne.</p></div>
+  </section>
+
+  <section class="slide">
+    <div class="stage">
+      <div>
+        <p class="kicker">Pour qui</p>
+        <h1>Pour un voyageur qui sait déjà ses limites.</h1>
+        <p>Il a un budget. Il veut être près de la plage, d’une place, ou d’une adresse. Il veut voir le bon séjour tout de suite, sans découvrir un supplément à la fin.</p>
+      </div>
+      <div class="draw" aria-hidden="true">
+        <svg viewBox="0 0 420 280">
+          <circle cx="210" cy="110" r="46" fill="none" stroke="#143f38" stroke-width="3"/>
+          <circle cx="210" cy="96" r="16" fill="#143f38"/>
+          <path d="M188 150 Q210 186 232 150" fill="none" stroke="#143f38" stroke-width="3"/>
+          <text x="210" y="230" text-anchor="middle" fill="#1c1914" font-size="16" font-family="Outfit, sans-serif">Un budget. Un lieu.</text>
+          <text x="210" y="252" text-anchor="middle" fill="#5c564c" font-size="14" font-family="Outfit, sans-serif">Pas de surprise à la fin.</text>
+        </svg>
+      </div>
+    </div>
+    <div class="notes"><strong>1:10</strong><p>C’est pour quelqu’un qui connaît déjà son budget et l’endroit où il veut être. Il ne veut pas comparer cent offres.</p></div>
+  </section>
+
+  <section class="slide">
+    <div class="stage">
+      <div>
+        <p class="kicker">Quand rien ne tient</p>
+        <h1>BORNE dit le plus petit écart.</h1>
+        <p>À 700 € et 30 minutes, aucun séjour ne rentre. Le premier qui tient est à 728 €. On le dit. On ne remplit pas la liste avec des offres au-dessus du budget.</p>
+      </div>
+      <div class="draw" aria-hidden="true">
+        <svg viewBox="0 0 420 280">
+          <text x="70" y="120" fill="#6e2e26" font-size="32" font-family="Fraunces, Georgia, serif">700 €</text>
+          <text x="70" y="148" fill="#6e2e26" font-size="14" font-family="Outfit, sans-serif">aucun séjour</text>
+          <path d="M175 120 H230" stroke="#143f38" stroke-width="3"/>
+          <path d="M216 108 L236 120 L216 132" fill="none" stroke="#143f38" stroke-width="3"/>
+          <text x="250" y="120" fill="#143f38" font-size="32" font-family="Fraunces, Georgia, serif">728 €</text>
+          <text x="250" y="148" fill="#143f38" font-size="14" font-family="Outfit, sans-serif">le plus petit écart</text>
+        </svg>
+      </div>
+    </div>
+    <div class="notes"><strong>1:25</strong><p>Un seul chiffre. 700 euros ne donne rien. 728 euros fait entrer le premier séjour. C’est la différence avec un site qui dit seulement « aucun résultat ».</p></div>
+  </section>
+
+  <section class="slide">
+    <div class="stage">
+      <div>
+        <p class="kicker">Le premier pas</p>
+        <h1>Un trajet pour commencer.</h1>
+        <p>Le premier service est Paris–Barcelone. Quand il marche, avec de vrais horaires et de vrais prix, on ouvre d’autres villes. Le paiement vient à ce moment-là.</p>
+      </div>
+      <div class="draw" aria-hidden="true">
+        <svg viewBox="0 0 420 280">
+          <path d="M40 150 H250" stroke="#143f38" stroke-width="4"/>
+          <circle cx="40" cy="150" r="8" fill="#143f38"/>
+          <circle cx="250" cy="150" r="8" fill="#143f38"/>
+          <text x="40" y="180" fill="#1c1914" font-size="14" font-family="Outfit, sans-serif">Paris</text>
+          <text x="210" y="180" fill="#1c1914" font-size="14" font-family="Outfit, sans-serif">Barcelone</text>
+          <path d="M250 150 H300" stroke="#5c564c" stroke-width="2" stroke-dasharray="6 6"/>
+          <text x="310" y="146" fill="#5c564c" font-size="13" font-family="Outfit, sans-serif">Rome</text>
+          <path d="M250 150 L290 190" stroke="#5c564c" stroke-width="2" stroke-dasharray="6 6"/>
+          <text x="300" y="206" fill="#5c564c" font-size="13" font-family="Outfit, sans-serif">Lisbonne</text>
+        </svg>
+      </div>
+    </div>
+    <div class="notes"><strong>1:40</strong><p>On ne promet pas toutes les destinations. On promet un trajet bien fait. Les autres villes sont en pointillés.</p></div>
+  </section>
+
+  <section class="slide">
+    <div class="stage">
+      <div>
+        <p class="kicker">Rejoignez-nous</p>
+        <h1>Suivez BORNE. Financez le premier trajet.</h1>
+        <p>Aidez-nous à lancer Paris–Barcelone avec de vrais horaires et de vrais prix. C’est le premier pas du service.</p>
+        <p><a href="maquette/v2.html?preset=sujet">Voir la maquette</a></p>
+      </div>
+      <div class="draw" aria-hidden="true">
+        <svg viewBox="0 0 420 280">
+          <path d="M50 180 C 140 180, 160 90, 250 90 S 360 90, 370 90" fill="none" stroke="#143f38" stroke-width="3"/>
+          <circle cx="50" cy="180" r="8" fill="#143f38"/>
+          <text x="50" y="210" text-anchor="middle" fill="#1c1914" font-size="14" font-family="Outfit, sans-serif">Paris</text>
+          <circle cx="370" cy="90" r="8" fill="#143f38"/>
+          <text x="360" y="70" text-anchor="middle" fill="#1c1914" font-size="14" font-family="Outfit, sans-serif">Barcelone</text>
+          <rect x="214" y="150" width="150" height="70" fill="#143f38"/>
+          <text x="289" y="180" text-anchor="middle" fill="#f3efe6" font-size="16" font-family="Fraunces, Georgia, serif">Suivez-nous</text>
+          <text x="289" y="202" text-anchor="middle" fill="#f3efe6" font-size="14" font-family="Outfit, sans-serif">Financez ce trajet</text>
+        </svg>
+      </div>
+    </div>
+    <div class="notes"><strong>1:05</strong><p>Terminer ici. L’invitation est double : suivre le projet, et financer ce premier Paris–Barcelone. Puis se taire. Ouvrir la maquette seulement si on vous le demande.</p></div>
+  </section>
+
+  <div class="bar">
+    <button type="button" id="prev">Précédent</button>
+    <span id="count"></span>
+    <button type="button" id="next">Suivant</button>
+  </div>
+  <script>
+    var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+    var index = 0;
+    function show(i) {
+      index = (i + slides.length) % slides.length;
+      slides.forEach(function (slide, n) { slide.classList.toggle("on", n === index); });
+      document.getElementById("count").textContent = (index + 1) + " / " + slides.length + "  ·  N : notes";
+    }
+    document.getElementById("prev").onclick = function () { show(index - 1); };
+    document.getElementById("next").onclick = function () { show(index + 1); };
+    window.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight" || event.key === " " ) { event.preventDefault(); show(index + 1); }
+      if (event.key === "ArrowLeft") { event.preventDefault(); show(index - 1); }
+      if (event.key === "n" || event.key === "N") document.body.classList.toggle("notes-on");
+    });
+    show(0);
+  </script>
+</body>
+</html>
