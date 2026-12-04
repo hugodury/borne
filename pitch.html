@@ -17,9 +17,9 @@
     .draw { background: var(--white); border: 3px solid var(--green); min-height: 280px; display: grid; place-items: center; padding: 16px; }
     .draw svg { width: min(100%, 420px); height: auto; }
     .kicker { letter-spacing: .12em; text-transform: uppercase; font-size: 13px; color: var(--muted); margin: 0 0 12px; }
-    h1 { font-family: Fraunces, Georgia, serif; font-weight: 520; letter-spacing: -.03em; line-height: 1.05; font-size: clamp(36px, 5vw, 62px); margin: 0 0 16px; max-width: 16ch; }
+    h1 { font-family: Fraunces, Georgia, serif; font-weight: 520; letter-spacing: -.03em; line-height: 1.08; font-size: clamp(32px, 4vw, 48px); margin: 0 0 14px; max-width: 18ch; }
     .quote { font-family: Fraunces, Georgia, serif; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.2; max-width: 24ch; }
-    p, li { font-size: 21px; line-height: 1.35; }
+    p, li { font-size: 18px; line-height: 1.4; }
     ul { margin: 8px 0; padding-left: 1.1em; }
     li { margin: 8px 0; }
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -47,7 +47,8 @@
       <div>
         <p class="kicker">Le problème</p>
         <h1>Près sur la carte, loin dans la vraie vie.</h1>
-        <p>Un hôtel à 1,5 km du centre peut demander 31 minutes de transport. Un autre, à 3,2 km, est à 14 minutes de métro. Les sites montrent les kilomètres. Le voyageur, lui, perd son temps.</p>
+        <p>Sur les sites de réservation, un hôtel est « à 1,5 km du centre ». On croit qu’il est près. En transports en commun, ce trajet peut durer 31 minutes.</p>
+        <p>Un autre hôtel est affiché à 3,2 km. Il a l’air plus loin. Pourtant le métro y met 14 minutes. Les sites classent les kilomètres. Le voyageur, lui, passe son temps dans les transports.</p>
       </div>
       <div class="draw" aria-hidden="true">
         <svg viewBox="0 0 420 280">
@@ -71,25 +72,28 @@
     <div class="stage">
       <div>
         <p class="kicker">Le prix</p>
-        <h1>120 € la nuit. 901 € à la fin.</h1>
-        <p>La liste affiche le prix d’une nuit. Au paiement apparaissent le vol, le trajet jusqu’à l’hôtel, un petit-déjeuner déjà coché et des frais. Le voyageur découvre le vrai montant trop tard.</p>
+        <h1>Le prix d’une nuit n’est pas le prix du séjour.</h1>
+        <p>Sur la liste, l’hôtel est affiché 120 € la nuit. Pour quatre nuits, cela fait 480 € d’hôtel. Le vol, 240 €, n’est pas dans ce chiffre.</p>
+        <p>Au moment de payer, trois lignes s’ajoutent : 8 € pour aller de l’aéroport à l’hôtel, 144 € de petit-déjeuner déjà coché, et 29 € de frais. Le séjour coûte alors 901 €. Le voyageur le découvre trop tard.</p>
       </div>
       <div class="draw" aria-hidden="true">
         <svg viewBox="0 0 420 280">
           <rect x="40" y="50" width="150" height="180" fill="#fbfaf6" stroke="#5c564c" stroke-width="2"/>
           <text x="115" y="90" text-anchor="middle" fill="#5c564c" font-size="14" font-family="Outfit, sans-serif">Sur la liste</text>
-          <text x="115" y="140" text-anchor="middle" fill="#1c1914" font-size="28" font-family="Fraunces, Georgia, serif">120 €</text>
-          <text x="115" y="166" text-anchor="middle" fill="#5c564c" font-size="14" font-family="Outfit, sans-serif">la nuit</text>
+          <text x="115" y="130" text-anchor="middle" fill="#1c1914" font-size="26" font-family="Fraunces, Georgia, serif">120 €</text>
+          <text x="115" y="156" text-anchor="middle" fill="#5c564c" font-size="13" font-family="Outfit, sans-serif">la nuit</text>
+          <text x="115" y="178" text-anchor="middle" fill="#5c564c" font-size="12" font-family="Outfit, sans-serif">× 4 = 480 €</text>
           <path d="M200 140 H250" stroke="#143f38" stroke-width="3"/>
           <path d="M240 128 L258 140 L240 152" fill="none" stroke="#143f38" stroke-width="3"/>
           <rect x="270" y="40" width="120" height="200" fill="#f6e7e2" stroke="#6e2e26" stroke-width="3"/>
           <text x="330" y="78" text-anchor="middle" fill="#6e2e26" font-size="14" font-family="Outfit, sans-serif">Au paiement</text>
-          <text x="330" y="130" text-anchor="middle" fill="#6e2e26" font-size="28" font-family="Fraunces, Georgia, serif">901 €</text>
-          <text x="330" y="158" text-anchor="middle" fill="#6e2e26" font-size="13" font-family="Outfit, sans-serif">le séjour</text>
+          <text x="330" y="110" text-anchor="middle" fill="#6e2e26" font-size="13" font-family="Outfit, sans-serif">480 + 240</text>
+          <text x="330" y="128" text-anchor="middle" fill="#6e2e26" font-size="13" font-family="Outfit, sans-serif">+ 8 + 144 + 29</text>
+          <text x="330" y="162" text-anchor="middle" fill="#6e2e26" font-size="26" font-family="Fraunces, Georgia, serif">901 €</text>
         </svg>
       </div>
     </div>
-    <div class="notes"><strong>0:20</strong><p>Le deuxième problème : on ne voit pas le prix du séjour. On voit une nuit. Le reste arrive à la fin.</p></div>
+    <div class="notes"><strong>0:20</strong><p>Lire l’addition à voix haute : 4 nuits à 120 euros font 480. Plus le vol 240, le trajet 8, le petit-déjeuner 144 et les frais 29. Total 901. Le dessin montre la même addition.</p></div>
   </section>
 
   <section class="slide">
@@ -97,7 +101,8 @@
       <div>
         <p class="kicker">Ce qu’est BORNE</p>
         <h1>Le vol et l’hôtel, dans vos limites.</h1>
-        <p>Vous indiquez un budget maximum et le temps maximum pour rejoindre l’endroit qui vous importe. BORNE ne montre que les séjours qui respectent les deux. Le prix affiché est le prix du séjour.</p>
+        <p>Vous indiquez combien vous pouvez payer pour tout le séjour, et combien de minutes vous acceptez pour rejoindre l’endroit qui vous importe.</p>
+        <p>BORNE cherche le vol et l’hôtel ensemble. Il ne montre que les séjours qui respectent ces deux limites. Le prix écrit sur la carte est le prix du séjour, pas le prix d’une seule nuit.</p>
       </div>
       <div class="draw" aria-hidden="true">
         <svg viewBox="0 0 420 280">
@@ -123,7 +128,8 @@
       <div>
         <p class="kicker">Les trois limites</p>
         <h1>Un budget. Un temps. Un lieu.</h1>
-        <p>Le budget est celui du séjour entier. Le temps est celui des transports en commun, une fois arrivé. Le lieu, c’est la personne qui le choisit : la plage, une place, ou une adresse.</p>
+        <p>Le budget couvre le vol ou le train, les nuits d’hôtel et le trajet depuis l’aéroport ou la gare. Rien n’est ajouté après.</p>
+        <p>Le temps se compte en transports en commun, une fois arrivé sur place. Ce n’est pas la durée de l’avion. Le lieu, c’est la personne qui le nomme : la plage, une place, ou une adresse.</p>
       </div>
       <div class="draw" aria-hidden="true">
         <svg viewBox="0 0 420 280">
@@ -150,7 +156,8 @@
       <div>
         <p class="kicker">Pour qui</p>
         <h1>Pour un voyageur qui sait déjà ses limites.</h1>
-        <p>Il a un budget. Il veut être près de la plage, d’une place, ou d’une adresse. Il veut voir le bon séjour tout de suite, sans découvrir un supplément à la fin.</p>
+        <p>Ce voyageur part avec une somme précise en tête. Il veut être près de la plage, d’une place, ou de l’adresse d’une personne qu’il va voir.</p>
+        <p>Il ne veut pas ouvrir dix onglets, ni découvrir au paiement un montant qu’il n’avait pas prévu. Il veut voir, tout de suite, les séjours qui lui conviennent.</p>
       </div>
       <div class="draw" aria-hidden="true">
         <svg viewBox="0 0 420 280">
@@ -170,7 +177,8 @@
       <div>
         <p class="kicker">Quand rien ne tient</p>
         <h1>BORNE dit le plus petit écart.</h1>
-        <p>À 700 € et 30 minutes, aucun séjour ne rentre. Le premier qui tient est à 728 €. On le dit. On ne remplit pas la liste avec des offres au-dessus du budget.</p>
+        <p>Parfois, aucun séjour ne respecte à la fois le budget et le temps. Un site classique dit alors « aucun résultat » et laisse la personne seule.</p>
+        <p>BORNE dit le plus petit changement utile. Avec 700 € et 30 minutes, rien ne tient. Le premier séjour qui rentre coûte 728 €. On le montre. On ne glisse pas dans la liste des offres plus chères.</p>
       </div>
       <div class="draw" aria-hidden="true">
         <svg viewBox="0 0 420 280">
@@ -191,7 +199,8 @@
       <div>
         <p class="kicker">Le premier pas</p>
         <h1>Un trajet pour commencer.</h1>
-        <p>Le premier service est Paris–Barcelone. Quand il marche, avec de vrais horaires et de vrais prix, on ouvre d’autres villes. Le paiement vient à ce moment-là.</p>
+        <p>On commence par un seul voyage : partir de Paris et arriver à Barcelone. Sur ce trajet, les horaires et les prix seront ceux du jour, et les minutes seront calculées.</p>
+        <p>Quand ce premier trajet fonctionne, on ajoute d’autres villes. Le paiement en ligne vient seulement à ce moment-là.</p>
       </div>
       <div class="draw" aria-hidden="true">
         <svg viewBox="0 0 420 280">
@@ -215,7 +224,8 @@
       <div>
         <p class="kicker">Rejoignez-nous</p>
         <h1>Suivez BORNE. Financez le premier trajet.</h1>
-        <p>Aidez-nous à lancer Paris–Barcelone avec de vrais horaires et de vrais prix. C’est le premier pas du service.</p>
+        <p>La maquette montre déjà l’idée. Pour en faire un service, il faut de vrais horaires et de vrais prix sur Paris–Barcelone.</p>
+        <p>Suivez le projet. Financez ce premier trajet. C’est le pas qui fait commencer BORNE.</p>
         <p><a href="maquette/v2.html?preset=sujet">Voir la maquette</a></p>
       </div>
       <div class="draw" aria-hidden="true">
